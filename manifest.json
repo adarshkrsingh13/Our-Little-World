@@ -1,0 +1,19 @@
+{
+  "name": "One Year of Us",
+  "short_name": "Year of Us",
+  "description": "Our 1st Anniversary Scrapbook & 6-Hour Daily Moments",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EEF5FF",
+  "theme_color": "#132247",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
