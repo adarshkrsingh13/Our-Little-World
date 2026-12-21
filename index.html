@@ -1,0 +1,4027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#132247" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>One Year of Us — 1st Anniversary Scrapbook</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Caveat, Playfair Display & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS & JS for Interactive Google Maps Pinboard -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paperbg: '#EEF5FF',
+            paper: '#FFFFFF',
+            paperalt: '#E3EEFF',
+            ink: '#132247',
+            inksoft: '#3B5482',
+            primary: '#D81B60',
+            primarydeep: '#9C1245',
+            primarysoft: '#FCE4EC',
+            accent1: '#1E40AF',
+            accent2: '#60A5FA',
+            accent3: '#3B82F6'
+          },
+          fontFamily: {
+            hand: ['Caveat', 'cursive'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Quicksand', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Scrapbook & Mobile App Styles -->
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Quicksand', sans-serif;
+      color: #132247;
+      background: linear-gradient(135deg, #132247 0%, #1E40AF 55%, #880E4F 100%);
+    }
+
+    /* Mobile App Shell: Full-bleed on phones, sleek phone frame on desktop */
+    .phone-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 430px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #EEF5FF;
+      background-image:
+        radial-gradient(rgba(30, 64, 175, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(216, 27, 96, 0.09) 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+    }
+
+    @media (min-width: 480px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+      }
+      .phone-shell {
+        height: min(880px, calc(100dvh - 28px));
+        border-radius: 36px;
+        border: 7px solid #132247;
+        box-shadow: 0 28px 60px rgba(8, 16, 40, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    /* Prevent iOS auto-zoom on form inputs */
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+
+    /* Minimum mobile touch targets */
+    .touch-btn {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    /* Scrapbook Cards & Washi Tape */
+    .scrap-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1.5px solid rgba(96, 165, 250, 0.42);
+      box-shadow: 0 6px 18px rgba(19, 34, 71, 0.08), 0 2px 5px rgba(216, 27, 96, 0.05);
+      position: relative;
+    }
+
+    .washi-tape {
+      position: absolute;
+      width: 72px;
+      height: 18px;
+      z-index: 10;
+      opacity: 0.88;
+      border-radius: 2px;
+      pointer-events: none;
+      box-shadow: 0 2px 4px rgba(19, 34, 71, 0.12);
+    }
+    .washi-a {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(216, 27, 96, 0.62),
+        rgba(216, 27, 96, 0.62) 6px,
+        rgba(252, 228, 236, 0.88) 6px,
+        rgba(252, 228, 236, 0.88) 12px
+      );
+    }
+    .washi-b {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(59, 130, 246, 0.56),
+        rgba(59, 130, 246, 0.56) 6px,
+        rgba(219, 234, 254, 0.88) 6px,
+        rgba(219, 234, 254, 0.88) 12px
+      );
+    }
+    .washi-c {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 2px, transparent 2.5px) 0 0 / 10px 10px,
+                  rgba(30, 64, 175, 0.58);
+    }
+
+    .lined-paper {
+      background-color: #FFFFFF;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(96, 165, 250, 0.28) 28px
+      );
+      line-height: 28px;
+    }
+
+    /* Polaroid 3D Flip */
+    .flip-card {
+      perspective: 1000px;
+      height: 252px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Scratch Canvas */
+    .scratch-canvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 30%, #F06292 0%, #D81B60 55%, #880E4F 100%);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.35), 0 4px 10px rgba(136, 14, 79, 0.35);
+    }
+
+    /* Spinning Vinyl Animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinSlow 5s linear infinite;
+    }
+
+    /* Instagram-Style Daily Updates (Moments) Rings & Note Bubbles */
+    .moment-ring-active {
+      background: conic-gradient(from 135deg, #D81B60, #F472B6, #3B82F6, #1E40AF, #D81B60);
+      padding: 3.5px;
+      box-shadow: 0 6px 16px rgba(216, 27, 96, 0.28);
+    }
+    .moment-ring-empty {
+      border: 2.5px dashed rgba(96, 165, 250, 0.7);
+      padding: 3px;
+      background: #EEF5FF;
+    }
+    .moment-bubble {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(96, 165, 250, 0.45);
+      box-shadow: 0 4px 10px rgba(19, 34, 71, 0.1);
+    }
+    .moment-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 9px;
+      height: 9px;
+      background: #FFFFFF;
+      border-right: 1.5px solid rgba(96, 165, 250, 0.45);
+      border-bottom: 1.5px solid rgba(96, 165, 250, 0.45);
+    }
+
+    /* Jar Shake */
+    @keyframes jarWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-7deg); }
+      40% { transform: rotate(7deg); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(4deg); }
+    }
+    .jar-shake {
+      animation: jarWiggle 0.45s ease-in-out;
+    }
+
+    /* Slide-Up Bottom Sheet Animation */
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-animate {
+      animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Interactive Map Pin Styling */
+    .scrap-map-pin {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50% 50% 50% 6px;
+      transform: rotate(-45deg);
+      background: #D81B60;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 14px rgba(19, 34, 71, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .scrap-map-pin:hover {
+      transform: rotate(-45deg) scale(1.1);
+    }
+    .scrap-map-pin-inner {
+      transform: rotate(45deg);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FCE4EC;
+      font-size: 18px;
+    }
+    .scrap-map-pin-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      transform: rotate(45deg);
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: #1E40AF;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(19, 34, 71, 0.3);
+    }
+    .leaflet-container {
+      font-family: 'Quicksand', sans-serif !important;
+      z-index: 1;
+    }
+
+    /* Clean Scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Confetti Layer */
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 140;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-shell" id="appShell">
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- COMPACT STICKY MOBILE HEADER -->
+    <header class="shrink-0 h-14 px-4 flex items-center justify-between bg-paper/92 backdrop-blur-md border-b border-accent2/35 z-30" style="padding-top: var(--safe-top);">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-primarysoft border border-primary/25 flex items-center justify-center shrink-0">
+          <!-- Custom Heart SVG -->
+          <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="headerTitle" class="font-serif text-base font-bold text-ink truncate leading-tight">One Year of Us</h1>
+          <p id="headerNames" class="text-[11px] font-bold text-primary truncate leading-tight">You &amp; Me</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="cloudStatusBtn" onclick="openCloudSyncSheet()" title="Cloud Sync &amp; Privacy"
+          class="touch-btn px-2.5 rounded-xl bg-primarysoft border border-primary/30 text-[11px] font-bold text-primary flex items-center gap-1 active:scale-95 transition">
+          <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
+          <span id="cloudStatusLabel">Sync</span>
+        </button>
+        <button onclick="openPersonalizeSheet()" class="touch-btn px-2.5 rounded-xl bg-paperalt border border-accent2/45 text-xs font-bold text-accent1 flex items-center gap-1 active:scale-95 transition">
+          <span>✨</span>
+          <span>Edit</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SCROLLABLE MAIN CONTENT -->
+    <main id="mainScroll" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-24 space-y-5">
+
+      <!-- ========================================= -->
+      <!-- TAB 1: HOME                               -->
+      <!-- ========================================= -->
+      <section id="tab-home" class="tab-section space-y-4">
+        <!-- Daily Updates (Instagram-Style 6-Hour Moments) -->
+        <div class="scrap-card p-4 pt-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-primary">Daily Updates</span>
+              <h2 class="font-serif text-base font-bold text-ink leading-tight">Our 6-Hour Moments</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-primarysoft text-primary text-[10px] font-bold">⏳ Auto-deletes in 6h</span>
+          </div>
+          <div id="dailyUpdatesTray" class="grid grid-cols-2 gap-3 pt-1"></div>
+        </div>
+
+        <!-- Cover Scrapbook Card -->
+        <div class="scrap-card p-4 pt-5 text-center">
+          <div class="washi-tape washi-a -top-2.5 left-6 -rotate-3"></div>
+          <div class="washi-tape washi-b -top-2.5 right-6 rotate-3"></div>
+
+          <button onclick="openCoverEditSheet()" title="Edit Cover Note"
+            class="absolute top-3 left-3 w-9 h-9 rounded-full bg-paperalt border border-accent2/40 flex items-center justify-center text-xs text-accent1 active:scale-95 transition">
+            ✏️
+          </button>
+
+          <!-- Taped Cover Polaroid -->
+          <div class="mx-auto w-56 bg-paper p-2.5 pb-4 rounded-xl shadow-md border border-accent2/40 -rotate-1 relative mt-2">
+            <div class="washi-tape washi-c -top-2.5 left-1/2 -translate-x-1/2" style="width: 64px; height: 15px;"></div>
+            <div class="w-full h-44 rounded-lg overflow-hidden bg-gradient-to-br from-paperalt via-primarysoft to-paperalt flex flex-col items-center justify-center relative">
+              <img id="coverPhotoImg" src="" alt="Our cover photo" class="hidden w-full h-full object-cover" />
+              <div id="coverPhotoPlaceholder" class="flex flex-col items-center justify-center p-3 text-center">
+                <!-- Cute SVG Couple Polaroid Illustration -->
+                <svg class="w-20 h-20 mb-1" viewBox="0 0 100 100" fill="none">
+                  <circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2" stroke-dasharray="4 4"/>
+                  <path d="M50 74C50 74 26 59 26 42C26 33.5 32.5 28 39.5 28C44.5 28 48 31 50 34.5C52 31 55.5 28 60.5 28C67.5 28 74 33.5 74 42C74 59 50 74 50 74Z" fill="#D81B60"/>
+                  <circle cx="38" cy="40" r="3" fill="#FCE4EC"/>
+                  <circle cx="62" cy="40" r="3" fill="#FCE4EC"/>
+                  <path d="M44 49C46 52 54 52 56 49" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span class="text-[11px] font-bold text-inksoft">Tap Personalize to add photo</span>
+              </div>
+            </div>
+            <p id="coverCaptionText" class="font-hand text-2xl font-bold text-ink mt-2 leading-none">Forever My Favorite Story</p>
+          </div>
+
+          <h2 id="coverHeadline" class="font-serif text-2xl font-bold text-ink mt-4">Happy 1st Anniversary</h2>
+          <p id="coverSubtitle" class="font-hand text-xl text-inksoft mt-1 leading-snug">
+            Every laugh, every little trip, and every quiet moment with you is my favorite memory.
+          </p>
+        </div>
+
+        <!-- Live Time-Together Counter -->
+        <div class="scrap-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Time Together</span>
+              <h3 class="font-serif text-lg font-bold text-ink leading-tight">Since <span id="sinceDateLabel">2 Jan 2026</span></h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-paperalt text-accent1 text-[11px] font-bold">Live ⏱️</span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="p-2.5 rounded-2xl bg-paperbg border border-accent2/40">
+              <div id="cntDays" class="font-serif text-2xl font-bold text-primary">0</div>
+              <div class="text-[10px] font-bold text-inksoft uppercase">Days</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-paperbg border border-accent2/40">
+              <div id="cntHours" class="font-serif text-2xl font-bold text-accent1">0</div>
+              <div class="text-[10px] font-bold text-inksoft uppercase">Hours</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-paperbg border border-accent2/40">
+              <div id="cntMins" class="font-serif text-2xl font-bold text-primary">0</div>
+              <div class="text-[10px] font-bold text-inksoft uppercase">Mins</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-paperbg border border-accent2/40">
+              <div id="cntSecs" class="font-serif text-2xl font-bold text-accent1">0</div>
+              <div class="text-[10px] font-bold text-inksoft uppercase">Secs</div>
+            </div>
+          </div>
+
+          <!-- Upcoming Anniversary Countdown Progress -->
+          <div class="pt-1 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span id="nextMilestoneLabel" class="text-ink">1st Anniversary Countdown</span>
+              <span id="nextMilestoneDays" class="text-primary">0 days left</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-paperalt overflow-hidden p-0.5 border border-accent2/35">
+              <div id="milestoneBar" class="h-full rounded-full bg-gradient-to-r from-accent1 via-accent3 to-primary transition-all duration-500" style="width: 10%;"></div>
+            </div>
+            <p id="milestoneSubtext" class="text-[11px] text-inksoft font-semibold text-right"></p>
+          </div>
+        </div>
+
+        <!-- Quick-Jump Scrapbook Stickers -->
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="switchTab('memories', 'timeline')" class="scrap-card p-3.5 text-left active:scale-95 transition">
+            <div class="text-2xl mb-1">📖</div>
+            <div class="font-serif font-bold text-sm text-ink">Our Timeline</div>
+            <div class="text-[11px] text-inksoft font-semibold">Walk through our first year</div>
+          </button>
+          <button onclick="switchTab('memories', 'map')" class="scrap-card p-3.5 text-left active:scale-95 transition">
+            <div class="text-2xl mb-1">🗺️</div>
+            <div class="font-serif font-bold text-sm text-ink">Our Places Map</div>
+            <div class="text-[11px] text-inksoft font-semibold">Pinned spots &amp; photo memories</div>
+          </button>
+          <button onclick="switchTab('play', 'coupons')" class="scrap-card p-3.5 text-left active:scale-95 transition">
+            <div class="text-2xl mb-1">🎟️</div>
+            <div class="font-serif font-bold text-sm text-ink">Scratch Coupons</div>
+            <div class="text-[11px] text-inksoft font-semibold">Tap &amp; scratch date vouchers</div>
+          </button>
+          <button onclick="switchTab('keepsakes', 'jar')" class="scrap-card p-3.5 text-left active:scale-95 transition">
+            <div class="text-2xl mb-1">💌</div>
+            <div class="font-serif font-bold text-sm text-ink">Love Jar</div>
+            <div class="text-[11px] text-inksoft font-semibold">Pull a sweet reason anytime</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- TAB 2: MEMORIES                           -->
+      <!-- ========================================= -->
+      <section id="tab-memories" class="tab-section hidden space-y-4">
+        <!-- Segmented Control -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-paper border border-accent2/35 shadow-sm">
+          <button onclick="switchSubTab('memories', 'timeline')" data-sub="memories-timeline" class="sub-btn py-2 rounded-xl text-xs font-bold transition">Timeline</button>
+          <button onclick="switchSubTab('memories', 'polaroids')" data-sub="memories-polaroids" class="sub-btn py-2 rounded-xl text-xs font-bold transition">Polaroids</button>
+          <button onclick="switchSubTab('memories', 'map')" data-sub="memories-map" class="sub-btn py-2 rounded-xl text-xs font-bold transition">Our Map</button>
+        </div>
+
+        <!-- SUB: TIMELINE (DATE-ONLY) -->
+        <div id="sub-memories-timeline" class="sub-section space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-ink">Our First Year</h2>
+              <p class="text-[11px] text-inksoft font-semibold">Tap any card to edit or add milestones</p>
+            </div>
+            <button onclick="openTimelineSheet()" class="touch-btn px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold shadow-sm active:scale-95 transition">
+              + Add Date
+            </button>
+          </div>
+          <div id="timelineList" class="relative pl-6 space-y-4 before:content-[''] before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:border-l-2 before:border-dashed before:border-accent2"></div>
+        </div>
+
+        <!-- SUB: POLAROID MEMORY WALL -->
+        <div id="sub-memories-polaroids" class="sub-section hidden space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-ink">Polaroid Wall</h2>
+              <p class="text-[11px] text-inksoft font-semibold">Tap any Polaroid to flip for a hidden note</p>
+            </div>
+            <button onclick="openPolaroidSheet()" class="touch-btn px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold shadow-sm active:scale-95 transition">
+              + Add Photo
+            </button>
+          </div>
+          <div id="polaroidGrid" class="grid grid-cols-2 gap-3.5"></div>
+        </div>
+
+        <!-- SUB: OUR MAP (INTERACTIVE GOOGLE MAPS MEMORY PINBOARD) -->
+        <div id="sub-memories-map" class="sub-section hidden space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-ink">Our Places Map</h2>
+              <p class="text-[11px] text-inksoft font-semibold">Pin spots &amp; attach photo memories</p>
+            </div>
+            <button onclick="openPinSheet()" class="touch-btn px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold shadow-sm active:scale-95 transition">
+              + Add Spot
+            </button>
+          </div>
+
+          <!-- Place Search Bar -->
+          <form onsubmit="searchMapPlace(event)" class="flex gap-1.5">
+            <input id="mapSearchInput" type="text" placeholder="Search place, cafe, or paste Google Maps link..."
+              class="flex-1 px-3.5 py-2 rounded-xl bg-paper border border-accent2/45 focus:outline-none focus:border-primary shadow-sm" />
+            <button type="submit" id="mapSearchBtn" class="touch-btn px-3.5 rounded-xl bg-accent1 text-white text-xs font-bold shadow-sm active:scale-95 transition shrink-0">
+              🔍
+            </button>
+          </form>
+
+          <!-- Search Result Quick-Pin Banner -->
+          <div id="mapSearchBanner" class="hidden p-2.5 rounded-xl bg-primarysoft border border-primary/35 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div id="mapSearchResultName" class="text-xs font-bold text-ink truncate">Location found</div>
+              <div id="mapSearchResultCoords" class="text-[10px] font-semibold text-accent1"></div>
+            </div>
+            <button onclick="pinLastSearchResult()" class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-bold shrink-0">📍 Pin Here</button>
+          </div>
+
+          <!-- Drop Pin Mode Banner -->
+          <div id="dropPinBanner" class="hidden p-2.5 rounded-xl bg-accent1 text-white text-xs font-bold flex items-center justify-between shadow-sm">
+            <span>📍 Tap anywhere on the map to pin a memory spot</span>
+            <button onclick="toggleDropPinMode(false)" class="px-2 py-1 rounded-lg bg-white/20 text-[11px]">Cancel</button>
+          </div>
+
+          <!-- Scrapbook-Framed Interactive Google Map -->
+          <div class="scrap-card p-2 relative">
+            <div class="washi-tape washi-b -top-2.5 left-5 -rotate-3"></div>
+            <div class="washi-tape washi-a -top-2.5 right-5 rotate-3"></div>
+
+            <div class="relative w-full h-[380px] rounded-2xl overflow-hidden border-2 border-dashed border-accent2/45 bg-paperalt">
+              <div id="memoryMap" class="w-full h-full"></div>
+
+              <!-- Floating Map Controls -->
+              <div class="absolute top-2.5 right-2.5 z-[400] flex flex-col gap-1.5">
+                <button onclick="toggleMapLayer()" id="mapLayerBtn" class="px-2.5 py-1.5 rounded-xl bg-paper/95 backdrop-blur border border-accent2/45 text-[11px] font-bold text-ink shadow-md active:scale-95 transition">
+                  🛰️ Satellite
+                </button>
+                <button onclick="toggleDropPinMode()" id="dropPinBtn" class="px-2.5 py-1.5 rounded-xl bg-paper/95 backdrop-blur border border-accent2/45 text-[11px] font-bold text-primary shadow-md active:scale-95 transition">
+                  📍 Drop Pin
+                </button>
+                <button onclick="fitAllMapPins()" class="px-2.5 py-1.5 rounded-xl bg-paper/95 backdrop-blur border border-accent2/45 text-[11px] font-bold text-accent1 shadow-md active:scale-95 transition">
+                  🗺️ Fit All
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pinned Places List -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="font-serif text-base font-bold text-ink">Pinned Places (<span id="mapPinsCount">0</span>)</h3>
+              <span class="text-[11px] font-bold text-accent1">Tap a card to view photos</span>
+            </div>
+            <div id="mapPinsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- TAB 3: PLAY                               -->
+      <!-- ========================================= -->
+      <section id="tab-play" class="tab-section hidden space-y-4">
+        <!-- Segmented Control -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-paper border border-accent2/35 shadow-sm">
+          <button onclick="switchSubTab('play', 'coupons')" data-sub="play-coupons" class="sub-btn py-2 rounded-xl text-xs font-bold transition">Coupons</button>
+          <button onclick="switchSubTab('play', 'quiz')" data-sub="play-quiz" class="sub-btn py-2 rounded-xl text-xs font-bold transition">Us Quiz</button>
+          <button onclick="switchSubTab('play', 'envelopes')" data-sub="play-envelopes" class="sub-btn py-2 rounded-xl text-xs font-bold transition">Open When</button>
+        </div>
+
+        <!-- SUB: SCRATCH-OFF COUPONS -->
+        <div id="sub-play-coupons" class="sub-section space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-ink">Date Coupons</h2>
+              <p class="text-[11px] text-inksoft font-semibold">Rub with your finger to reveal &amp; redeem</p>
+            </div>
+            <button onclick="openCouponSheet()" class="touch-btn px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold shadow-sm active:scale-95 transition">
+              + Add
+            </button>
+          </div>
+          <div id="couponGrid" class="space-y-3.5"></div>
+        </div>
+
+        <!-- SUB: HOW WELL DO YOU KNOW US? QUIZ -->
+        <div id="sub-play-quiz" class="sub-section hidden space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-ink">How Well Do You Know Us?</h2>
+              <p class="text-[11px] text-inksoft font-semibold">Play or customize every question</p>
+            </div>
+            <button onclick="openQuizManagerSheet()" class="touch-btn px-3 py-2 rounded-xl bg-paperalt border border-accent2/45 text-accent1 text-xs font-bold active:scale-95 transition">
+              ✏️ Customize
+            </button>
+          </div>
+          <div id="quizContainer" class="scrap-card p-5"></div>
+        </div>
+
+        <!-- SUB: OPEN WHEN ENVELOPES -->
+        <div id="sub-play-envelopes" class="sub-section hidden space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-ink">Open When...</h2>
+              <p class="text-[11px] text-inksoft font-semibold">Tap a wax seal to open a note</p>
+            </div>
+            <button onclick="openEnvelopeSheet()" class="touch-btn px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold shadow-sm active:scale-95 transition">
+              + Add Letter
+            </button>
+          </div>
+          <div id="envelopeGrid" class="grid grid-cols-1 gap-3.5"></div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- TAB 4: KEEPSAKES                          -->
+      <!-- ========================================= -->
+      <section id="tab-keepsakes" class="tab-section hidden space-y-4">
+        <!-- Segmented Control -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-paper border border-accent2/35 shadow-sm">
+          <button onclick="switchSubTab('keepsakes', 'jar')" data-sub="keepsakes-jar" class="sub-btn py-2 rounded-xl text-xs font-bold transition">Love Jar</button>
+          <button onclick="switchSubTab('keepsakes', 'soundtrack')" data-sub="keepsakes-soundtrack" class="sub-btn py-2 rounded-xl text-xs font-bold transition">Soundtrack</button>
+        </div>
+
+        <!-- SUB: REASONS I LOVE YOU JAR -->
+        <div id="sub-keepsakes-jar" class="sub-section space-y-4">
+          <div class="scrap-card p-5 text-center space-y-4">
+            <div class="washi-tape washi-a -top-2.5 left-1/2 -translate-x-1/2"></div>
+            <div>
+              <h2 class="font-serif text-xl font-bold text-ink">Reasons I Love You Jar</h2>
+              <p class="text-xs text-inksoft font-semibold mt-0.5"><span id="reasonCountLabel">0</span> little reasons tucked inside</p>
+            </div>
+
+            <!-- Interactive SVG Glass Jar -->
+            <button id="loveJarBtn" onclick="pullRandomReason()" class="mx-auto block focus:outline-none active:scale-95 transition">
+              <svg class="w-36 h-40 mx-auto drop-shadow-md" viewBox="0 0 140 160" fill="none">
+                <rect x="42" y="12" width="56" height="16" rx="5" fill="#1E40AF"/>
+                <rect x="48" y="28" width="44" height="10" rx="3" fill="#60A5FA"/>
+                <path d="M36 44C36 39 42 36 48 36H92C98 36 104 39 104 44L112 60C115 66 116 74 116 82V132C116 144 106 152 94 152H46C34 152 24 144 24 132V82C24 74 25 66 28 60L36 44Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#3B82F6" stroke-width="3"/>
+                <!-- Folded Paper Notes & Hearts Inside -->
+                <rect x="38" y="106" width="28" height="16" rx="4" transform="rotate(-12 38 106)" fill="#FCE4EC" stroke="#D81B60" stroke-width="1.5"/>
+                <rect x="64" y="114" width="30" height="16" rx="4" transform="rotate(10 64 114)" fill="#E3EEFF" stroke="#1E40AF" stroke-width="1.5"/>
+                <rect x="48" y="88" width="28" height="15" rx="4" transform="rotate(7 48 88)" fill="#FCE4EC" stroke="#D81B60" stroke-width="1.5"/>
+                <rect x="70" y="92" width="26" height="14" rx="4" transform="rotate(-14 70 92)" fill="#E3EEFF" stroke="#3B82F6" stroke-width="1.5"/>
+                <path d="M70 79C70 79 58 71 58 63.5C58 59.5 61 57 64.5 57C67 57 69 58.5 70 60.5C71 58.5 73 57 75.5 57C79 57 82 59.5 82 63.5C82 71 70 79 70 79Z" fill="#D81B60"/>
+                <!-- Glass Shine -->
+                <path d="M36 72V126" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+              </svg>
+            </button>
+
+            <!-- Drawn Note Display -->
+            <div class="lined-paper p-4 rounded-2xl border border-accent2/45 min-h-[104px] flex flex-col items-center justify-center">
+              <p id="reasonDisplayText" class="font-hand text-2xl font-bold text-ink leading-snug">
+                Tap the jar or button below to pull a reason!
+              </p>
+              <span id="reasonNumberBadge" class="hidden mt-2 px-2.5 py-0.5 rounded-full bg-primarysoft text-primary text-[10px] font-bold"></span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="pullRandomReason()" class="touch-btn rounded-xl bg-primary text-white text-xs font-bold shadow-sm active:scale-95 transition">
+                ✨ Pull a Reason
+              </button>
+              <button onclick="openAddReasonSheet()" class="touch-btn rounded-xl bg-accent1 text-white text-xs font-bold shadow-sm active:scale-95 transition">
+                + Add Reason
+              </button>
+            </div>
+            <button onclick="openAllReasonsSheet()" class="w-full py-2 text-xs font-bold text-accent1 underline">
+              ✏️ Edit or Delete Reasons
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB: OUR SOUNDTRACK -->
+        <div id="sub-keepsakes-soundtrack" class="sub-section hidden space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-ink">Our Soundtrack</h2>
+              <p class="text-[11px] text-inksoft font-semibold">Tap play for a sweet music-box chime</p>
+            </div>
+            <button onclick="openSongSheet()" class="touch-btn px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold shadow-sm active:scale-95 transition">
+              + Add Song
+            </button>
+          </div>
+
+          <!-- Mini Vinyl Player Card -->
+          <div class="scrap-card p-4 flex items-center gap-3.5">
+            <div id="vinylDisc" class="w-16 h-16 rounded-full bg-ink border-4 border-accent1 flex items-center justify-center shrink-0 shadow-md relative">
+              <div class="w-6 h-6 rounded-full bg-primary border-2 border-white"></div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-primary">Now Playing</div>
+              <div id="nowPlayingTitle" class="font-serif font-bold text-sm text-ink truncate">Pick a song below</div>
+              <div id="nowPlayingArtist" class="text-xs text-inksoft font-semibold truncate">Gentle music-box melody</div>
+            </div>
+            <button id="toggleMusicBtn" onclick="toggleAudioPlayback()" class="touch-btn w-11 h-11 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-sm active:scale-95 transition shrink-0">
+              ▶
+            </button>
+          </div>
+
+          <div id="soundtrackList" class="space-y-2.5"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- NATIVE-STYLE MOBILE BOTTOM NAVIGATION -->
+    <nav class="shrink-0 bg-paper/95 backdrop-blur-md border-t border-accent2/40 px-2 pt-1.5 z-30" style="padding-bottom: max(0.5rem, var(--safe-bottom));">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-xl leading-none">🏠</span>
+          <span class="text-[11px] font-bold mt-1">Home</span>
+        </button>
+        <button onclick="switchTab('memories')" data-nav="memories" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-xl leading-none">📸</span>
+          <span class="text-[11px] font-bold mt-1">Memories</span>
+        </button>
+        <button onclick="switchTab('play')" data-nav="play" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-xl leading-none">🎲</span>
+          <span class="text-[11px] font-bold mt-1">Play</span>
+        </button>
+        <button onclick="switchTab('keepsakes')" data-nav="keepsakes" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span class="text-xl leading-none">💝</span>
+          <span class="text-[11px] font-bold mt-1">Keepsakes</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- SLIDE-UP BOTTOM SHEET MODAL -->
+    <div id="sheetOverlay" class="absolute inset-0 z-[80] hidden bg-ink/55 backdrop-blur-[2px] flex items-end justify-center" onclick="closeSheet()">
+      <div class="sheet-animate w-full max-h-[88%] bg-paper rounded-t-3xl border-t-2 border-accent2/50 shadow-2xl flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+        <!-- Sheet Handle & Header -->
+        <div class="pt-2.5 pb-2 px-4 border-b border-accent2/30 shrink-0">
+          <div class="w-10 h-1.5 rounded-full bg-accent2/50 mx-auto mb-2.5"></div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="sheetTitle" class="font-serif text-lg font-bold text-ink truncate">Details</h3>
+            <button onclick="closeSheet()" class="w-9 h-9 rounded-full bg-paperalt text-ink font-bold flex items-center justify-center active:scale-95 transition">✕</button>
+          </div>
+        </div>
+        <!-- Sheet Body -->
+        <div id="sheetBody" class="p-4 overflow-y-auto no-scrollbar pb-8"></div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="absolute top-16 left-1/2 -translate-x-1/2 z-[120] hidden px-4 py-2 rounded-full bg-ink text-white text-xs font-bold shadow-lg border border-primary/50 whitespace-nowrap"></div>
+
+    <!-- IN-APP CAMERA OVERLAY FOR DAILY UPDATES -->
+    <div id="cameraOverlay" class="absolute inset-0 z-[130] hidden bg-ink flex flex-col">
+      <!-- Top Camera Bar -->
+      <div class="shrink-0 px-4 py-3 flex items-center justify-between text-white bg-ink/90" style="padding-top: max(0.75rem, var(--safe-top));">
+        <button onclick="closeCameraModal()" class="touch-btn w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-base font-bold active:scale-95 transition">✕</button>
+        <div class="text-center">
+          <div id="cameraPersonLabel" class="font-serif text-base font-bold leading-tight">Adarsh's Moment</div>
+          <div class="text-[10px] text-accent2 font-bold">Stays live for 6 hours</div>
+        </div>
+        <button id="flipCameraBtn" onclick="flipCamera()" title="Switch Camera" class="touch-btn w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-base active:scale-95 transition">🔄</button>
+      </div>
+
+      <!-- Live Viewfinder Stage -->
+      <div id="cameraLiveStage" class="flex-1 flex flex-col items-center justify-between p-4 gap-3 overflow-hidden">
+        <div class="relative w-full flex-1 rounded-3xl overflow-hidden bg-black/80 border-2 border-accent2/35 flex items-center justify-center">
+          <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
+          <div id="cameraFallbackBox" class="hidden absolute inset-0 bg-ink/95 flex flex-col items-center justify-center p-6 text-center text-white space-y-3">
+            <div class="text-4xl">📷</div>
+            <h4 class="font-serif text-lg font-bold">Camera Preview Unavailable</h4>
+            <p class="text-xs text-paperalt/85">Tap below to open your phone camera directly and snap a 6-hour moment.</p>
+            <label class="touch-btn px-5 py-3 rounded-2xl bg-primary text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-lg active:scale-95 transition">
+              <span>📸 Open Phone Camera</span>
+              <input id="cameraFallbackInput" type="file" accept="image/*" capture="user" onchange="handleFallbackCameraFile(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Shutter Controls -->
+        <div class="w-full flex items-center justify-around pb-2" style="padding-bottom: max(0.5rem, var(--safe-bottom));">
+          <label class="touch-btn px-3.5 py-2 rounded-2xl bg-white/15 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition">
+            <span>🖼️ Device</span>
+            <input id="cameraDirectFileInput" type="file" accept="image/*" capture="environment" onchange="handleFallbackCameraFile(event)" class="hidden" />
+          </label>
+          <button onclick="captureCameraShot()" aria-label="Take Photo" class="w-20 h-20 rounded-full border-4 border-white p-1.5 active:scale-90 transition shadow-xl">
+            <div class="w-full h-full rounded-full bg-primary flex items-center justify-center text-white text-2xl">📷</div>
+          </button>
+          <div class="w-[82px]"></div>
+        </div>
+      </div>
+
+      <!-- Captured Photo Preview & Download Stage -->
+      <div id="cameraPreviewStage" class="hidden flex-1 flex flex-col justify-between p-4 gap-3 overflow-y-auto no-scrollbar">
+        <div class="relative w-full flex-1 min-h-[260px] rounded-3xl overflow-hidden bg-black border-2 border-primary/60 flex items-center justify-center">
+          <img id="capturedPhotoImg" src="" alt="Captured moment" class="w-full h-full object-contain" />
+        </div>
+
+        <input id="momentCaptionInput" type="text" maxlength="60" placeholder="Add a short thought (optional)..."
+          class="w-full px-4 py-2.5 rounded-2xl bg-white/15 text-white placeholder-white/60 border border-white/25 focus:outline-none focus:border-primary" />
+
+        <div class="grid grid-cols-3 gap-2 pb-1" style="padding-bottom: max(0.5rem, var(--safe-bottom));">
+          <button onclick="retakeCameraShot()" class="touch-btn rounded-2xl bg-white/15 text-white text-xs font-bold active:scale-95 transition">
+            ↺ Retake
+          </button>
+          <button onclick="downloadCapturedPreview()" class="touch-btn rounded-2xl bg-accent1 text-white text-xs font-bold active:scale-95 transition">
+            💾 Download
+          </button>
+          <button onclick="postCapturedMoment()" class="touch-btn rounded-2xl bg-primary text-white text-xs font-bold shadow-lg active:scale-95 transition">
+            ✨ Share 6h
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM-STYLE FULL-SCREEN MOMENT VIEWER -->
+    <div id="momentViewerOverlay" class="absolute inset-0 z-[135] hidden bg-ink flex flex-col">
+      <!-- Top Remaining-Time Progress Bar -->
+      <div class="px-3 pt-2.5 pb-1 shrink-0" style="padding-top: max(0.75rem, var(--safe-top));">
+        <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
+          <div id="viewerProgressBar" class="h-full rounded-full bg-gradient-to-r from-primary via-accent2 to-white transition-all duration-500" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Viewer Header -->
+      <div class="px-4 py-2 flex items-center justify-between text-white shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="viewerAvatarBadge" class="w-9 h-9 rounded-full bg-primary flex items-center justify-center font-serif font-bold text-sm border-2 border-white shrink-0">A</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="viewerName" class="font-serif font-bold text-sm truncate">Adarsh</span>
+              <span id="viewerPostedAgo" class="text-[11px] text-white/70 font-semibold">Just now</span>
+            </div>
+            <div id="viewerCountdown" class="text-[11px] font-bold text-accent2">⏳ 6h 0m left</div>
+          </div>
+        </div>
+        <button onclick="closeMomentViewer()" class="touch-btn w-10 h-10 rounded-full bg-white/15 text-white font-bold flex items-center justify-center active:scale-95 transition">✕</button>
+      </div>
+
+      <!-- Moment Photo Canvas -->
+      <div class="flex-1 px-4 py-2 flex flex-col items-center justify-center overflow-hidden relative">
+        <img id="viewerPhotoImg" src="" alt="Daily update photo" class="max-w-full max-h-full rounded-3xl object-contain border-2 border-white/20 shadow-2xl" />
+        <div id="viewerCaptionWrap" class="hidden mt-3 px-4 py-2 rounded-2xl bg-black/55 backdrop-blur-md border border-white/20 max-w-full">
+          <p id="viewerCaptionText" class="font-hand text-2xl text-white text-center leading-snug"></p>
+        </div>
+      </div>
+
+      <!-- Viewer Bottom Action Bar -->
+      <div class="px-4 py-3 grid grid-cols-3 gap-2 bg-ink/95 border-t border-white/10 shrink-0" style="padding-bottom: max(0.75rem, var(--safe-bottom));">
+        <button id="viewerDownloadBtn" class="touch-btn rounded-2xl bg-accent1 text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition">
+          💾 Download
+        </button>
+        <button id="viewerNewShotBtn" class="touch-btn rounded-2xl bg-primary text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition">
+          📷 New Shot
+        </button>
+        <button id="viewerDeleteBtn" class="touch-btn rounded-2xl bg-white/15 text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition">
+          🗑️ Delete
+        </button>
+      </div>
+    </div>
+
+    <!-- FULL-SCREEN PHOTO LIGHTBOX -->
+    <div id="photoLightbox" class="fixed inset-0 z-[150] hidden bg-ink/95 backdrop-blur-md flex flex-col items-center justify-center p-4" onclick="closePhotoLightbox()">
+      <button onclick="closePhotoLightbox()" class="absolute top-4 right-4 touch-btn w-11 h-11 rounded-full bg-white/15 text-white text-lg font-bold flex items-center justify-center">✕</button>
+      <img id="lightboxImg" src="" alt="Memory photo" class="max-w-full max-h-[75vh] rounded-2xl shadow-2xl border-4 border-white object-contain" onclick="event.stopPropagation()" />
+      <p id="lightboxCaption" class="font-hand text-2xl text-white text-center mt-4 px-4 max-w-md" onclick="event.stopPropagation()"></p>
+    </div>
+
+    <!-- 4-DIGIT PRIVACY PASSCODE LOCK OVERLAY -->
+    <div id="pinLockOverlay" class="absolute inset-0 z-[160] hidden bg-gradient-to-b from-ink via-accent1 to-primarydeep text-white flex flex-col items-center justify-center p-6">
+      <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl mb-3 shadow-lg">🔒</div>
+      <h2 class="font-serif text-2xl font-bold text-center">One Year of Us</h2>
+      <p class="text-xs text-paperalt/85 font-semibold mt-1 mb-5 text-center">Enter your 4-digit passcode to open our scrapbook</p>
+
+      <!-- 4 PIN Dots -->
+      <div id="pinDots" class="flex items-center gap-3.5 mb-2">
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/75 transition"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/75 transition"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/75 transition"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/75 transition"></span>
+      </div>
+      <div id="pinErrorMsg" class="h-5 text-xs font-bold text-primarysoft mb-4"></div>
+
+      <!-- Mobile Keypad -->
+      <div class="grid grid-cols-3 gap-3 w-full max-w-[260px]">
+        <button onclick="pressPinKey('1')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 font-serif text-xl font-bold transition">1</button>
+        <button onclick="pressPinKey('2')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 font-serif text-xl font-bold transition">2</button>
+        <button onclick="pressPinKey('3')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 font-serif text-xl font-bold transition">3</button>
+        <button onclick="pressPinKey('4')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 font-serif text-xl font-bold transition">4</button>
+        <button onclick="pressPinKey('5')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 font-serif text-xl font-bold transition">5</button>
+        <button onclick="pressPinKey('6')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 font-serif text-xl font-bold transition">6</button>
+        <button onclick="pressPinKey('7')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 font-serif text-xl font-bold transition">7</button>
+        <button onclick="pressPinKey('8')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 font-serif text-xl font-bold transition">8</button>
+        <button onclick="pressPinKey('9')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 font-serif text-xl font-bold transition">9</button>
+        <button onclick="clearPinInput()" class="h-14 rounded-2xl bg-white/10 active:scale-95 text-xs font-bold transition">Clear</button>
+        <button onclick="pressPinKey('0')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 font-serif text-xl font-bold transition">0</button>
+        <button onclick="backspacePinKey()" class="h-14 rounded-2xl bg-white/10 active:scale-95 text-lg font-bold transition">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- REAL-TIME CLOUD SYNC MODULE (FOR BOTH PHONES)         -->
+  <!-- ===================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // EXTERNAL HOSTING CONFIG (Netlify / GitHub Pages):
+    // When uploading this HTML file to your own cloud host, paste your Firebase
+    // project keys into EXTERNAL_CLOUD_CONFIG below before uploading.
+    // (Inside the live preview environment, cloud sync connects automatically!)
+    // =========================================================================
+    const EXTERNAL_CLOUD_CONFIG = {
+      apiKey: "AIzaSyAz7u_kTxePcCbU-0qcKXIlQz_9MjZhh6g",
+      authDomain: "our-little-world-f88fe.firebaseapp.com",
+      projectId: "our-little-world-f88fe",
+      storageBucket: "our-little-world-f88fe.firebasestorage.app",
+      messagingSenderId: "962675536273",
+      appId: "1:962675536273:web:80e535c6c1f94b1f086a30"
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'one-year-of-us-app';
+    const COLLECTION_NAME = 'scrapbook_sync';
+    const clientSessionId = 'sess_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now();
+
+    let db = null;
+    let auth = null;
+    let cloudUser = null;
+    let unsubscribeRoom = null;
+    let currentRoomCode = 'adarsh-rakhi-year1';
+    let syncStatus = 'connecting'; // 'connecting' | 'live' | 'local' | 'error'
+    let syncMessage = 'Connecting to cloud...';
+    let callbacks = { onRemoteDoc: null, onRemoteDelete: null, onFirstLoadEmpty: null, onStatusChange: null };
+
+    function resolveFirebaseConfig() {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const parsed = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+        } catch (err) {
+          console.warn('Invalid injected cloud config:', err);
+        }
+      }
+      if (EXTERNAL_CLOUD_CONFIG.apiKey && EXTERNAL_CLOUD_CONFIG.projectId) {
+        return EXTERNAL_CLOUD_CONFIG;
+      }
+      return null;
+    }
+
+    function updateStatus(status, message) {
+      syncStatus = status;
+      syncMessage = message;
+      if (callbacks.onStatusChange) {
+        callbacks.onStatusChange(getStatus());
+      }
+    }
+
+    function sanitizeRoomCode(code) {
+      return String(code || 'adarsh-rakhi-year1')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9-_]/g, '')
+        .slice(0, 40) || 'adarsh-rakhi-year1';
+    }
+
+    function getRoomFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const r = params.get('room');
+        return r ? sanitizeRoomCode(r) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getStatus() {
+      return {
+        status: syncStatus,
+        message: syncMessage,
+        roomCode: currentRoomCode,
+        userId: cloudUser ? cloudUser.uid : '',
+        ready: Boolean(db && cloudUser)
+      };
+    }
+
+    function getDocRef(sectionKey) {
+      return doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, currentRoomCode + '__' + sectionKey);
+    }
+
+    function subscribeToRoom() {
+      if (!db || !cloudUser) return;
+      if (unsubscribeRoom) {
+        unsubscribeRoom();
+        unsubscribeRoom = null;
+      }
+
+      let hasReceivedFirstSnapshot = false;
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME);
+
+      unsubscribeRoom = onSnapshot(
+        colRef,
+        (snapshot) => {
+          let foundRoomDocs = 0;
+
+          if (!hasReceivedFirstSnapshot) {
+            hasReceivedFirstSnapshot = true;
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && data.roomCode === currentRoomCode && data.section) {
+                foundRoomDocs++;
+                if (callbacks.onRemoteDoc) callbacks.onRemoteDoc(data.section, data, true);
+              }
+            });
+            updateStatus('live', 'Synced live across devices');
+            if (foundRoomDocs === 0 && callbacks.onFirstLoadEmpty) {
+              callbacks.onFirstLoadEmpty();
+            }
+            return;
+          }
+
+          snapshot.docChanges().forEach((change) => {
+            const data = change.doc.data();
+            if (!data || data.roomCode !== currentRoomCode || !data.section) return;
+            if (data.updatedBy === clientSessionId) return;
+
+            if (change.type === 'removed') {
+              if (callbacks.onRemoteDelete) callbacks.onRemoteDelete(data.section);
+            } else {
+              if (callbacks.onRemoteDoc) callbacks.onRemoteDoc(data.section, data, false);
+            }
+          });
+        },
+        (error) => {
+          console.error('Cloud snapshot listener error:', error);
+          updateStatus('error', 'Sync paused — check connection or rules');
+        }
+      );
+    }
+
+    async function init(opts) {
+      callbacks = { ...callbacks, ...(opts || {}) };
+      const urlRoom = getRoomFromUrl();
+      if (urlRoom) currentRoomCode = urlRoom;
+
+      const config = resolveFirebaseConfig();
+      if (!config) {
+        updateStatus('local', 'Add your cloud keys in the file before uploading to sync both phones');
+        return getStatus();
+      }
+
+      try {
+        updateStatus('connecting', 'Signing in for live sync...');
+        const app = initializeApp(config);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate BEFORE any Firestore queries or writes
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        cloudUser = auth.currentUser;
+        if (!cloudUser) {
+          updateStatus('error', 'Could not start sync session');
+          return getStatus();
+        }
+
+        subscribeToRoom();
+        return getStatus();
+      } catch (err) {
+        console.error('Cloud init error:', err);
+        updateStatus('error', 'Sync unavailable right now');
+        return getStatus();
+      }
+    }
+
+    function buildSectionPayload(sectionKey, appState) {
+      const base = {
+        roomCode: currentRoomCode,
+        section: sectionKey,
+        updatedAt: Date.now(),
+        updatedBy: clientSessionId
+      };
+
+      if (sectionKey === 'core') {
+        return {
+          ...base,
+          appTitle: appState.appTitle,
+          yourName: appState.yourName,
+          partnerName: appState.partnerName,
+          startDateTime: appState.startDateTime,
+          coverCaption: appState.coverCaption,
+          coverHeadline: appState.coverHeadline,
+          coverSubtitle: appState.coverSubtitle,
+          passcode: appState.passcode || '',
+          coupons: appState.coupons || [],
+          quiz: appState.quiz || [],
+          envelopes: appState.envelopes || [],
+          reasons: appState.reasons || [],
+          soundtrack: appState.soundtrack || []
+        };
+      }
+      if (sectionKey === 'cover') {
+        return { ...base, coverPhoto: appState.coverPhoto || '' };
+      }
+      if (sectionKey === 'moment_adarsh') {
+        return { ...base, moment: appState.dailyUpdates ? appState.dailyUpdates.adarsh : null };
+      }
+      if (sectionKey === 'moment_rakhi') {
+        return { ...base, moment: appState.dailyUpdates ? appState.dailyUpdates.rakhi : null };
+      }
+      if (sectionKey === 'timeline') {
+        return { ...base, items: appState.timeline || [] };
+      }
+      if (sectionKey === 'polaroids') {
+        return { ...base, items: appState.polaroids || [] };
+      }
+      if (sectionKey === 'mapPins') {
+        return { ...base, items: appState.mapPins || [] };
+      }
+      return null;
+    }
+
+    async function pushSection(sectionKey, appState) {
+      if (!db || !cloudUser) return false;
+      const payload = buildSectionPayload(sectionKey, appState);
+      if (!payload) return false;
+
+      // Guard against Firestore's 1MB per-document limit
+      const approxBytes = new Blob([JSON.stringify(payload)]).size;
+      if (approxBytes > 950000) {
+        if (window.showToast) {
+          window.showToast('Section too large for cloud sync—try fewer photos in this section.');
+        }
+        return false;
+      }
+
+      try {
+        await setDoc(getDocRef(sectionKey), payload);
+        return true;
+      } catch (err) {
+        console.error('Cloud write failed for', sectionKey, err);
+        return false;
+      }
+    }
+
+    async function pushAll(appState) {
+      if (!db || !cloudUser) return false;
+      const sections = ['core', 'cover', 'moment_adarsh', 'moment_rakhi', 'timeline', 'polaroids', 'mapPins'];
+      const results = await Promise.all(sections.map(sec => pushSection(sec, appState)));
+      return results.every(Boolean);
+    }
+
+    async function clearMomentDoc(personKey) {
+      if (!db || !cloudUser) return false;
+      const sectionKey = 'moment_' + personKey;
+      try {
+        await setDoc(getDocRef(sectionKey), {
+          roomCode: currentRoomCode,
+          section: sectionKey,
+          moment: null,
+          updatedAt: Date.now(),
+          updatedBy: clientSessionId
+        });
+        return true;
+      } catch (err) {
+        try {
+          await deleteDoc(getDocRef(sectionKey));
+          return true;
+        } catch (e2) {
+          return false;
+        }
+      }
+    }
+
+    function changeRoom(newCode) {
+      const clean = sanitizeRoomCode(newCode);
+      currentRoomCode = clean;
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('room', clean);
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {
+        // Ignore if running in sandboxed iframe URL
+      }
+      if (db && cloudUser) {
+        updateStatus('connecting', 'Switching to shared scrapbook...');
+        subscribeToRoom();
+      } else {
+        updateStatus(syncStatus, syncMessage);
+      }
+      return clean;
+    }
+
+    window.CloudSync = {
+      init,
+      pushSection,
+      pushAll,
+      clearMomentDoc,
+      changeRoom,
+      getStatus
+    };
+  </script>
+
+  <script>
+    // =========================================
+    // 1. DEFAULT STATE & CLOUD SYNC PERSISTENCE
+    // =========================================
+    const DEFAULT_STATE = {
+      appTitle: 'One Year of Us',
+      yourName: 'Adarsh',
+      partnerName: 'Rakhi',
+      startDateTime: '2026-01-02T10:00',
+      coverPhoto: '',
+      coverCaption: 'Forever My Favorite Story',
+      coverHeadline: 'Happy 1st Anniversary',
+      coverSubtitle: 'Every laugh, every little trip, and every quiet moment with you is my favorite memory.',
+      passcode: '',
+
+      // 6-hour Instagram-style Daily Updates (Moments) for Adarsh & Rakhi
+      dailyUpdates: {
+        adarsh: null,
+        rakhi: null
+      },
+
+      // Date-only timeline entries starting on 2 Jan 2026
+      timeline: [
+        { id: 'tl1', date: '2 Jan 2026', emoji: '✨', title: 'The Day We Began', note: 'The morning everything changed—our story officially started here and my favorite chapter began.', photo: '' },
+        { id: 'tl2', date: '14 Feb 2026', emoji: '🍦', title: 'Sweet Ice Cream Date', note: 'Sharing scoops, laughing over tiny jokes, and losing track of time together.', photo: '' },
+        { id: 'tl3', date: '18 Apr 2026', emoji: '⛵', title: 'Sunset Boat Ride', note: 'Gentle ripples on the water, soft breeze, and the happiest view right beside me.', photo: '' },
+        { id: 'tl4', date: '22 Jul 2026', emoji: '🕯️', title: 'Candlelit Cake & Roses', note: 'A glowing candle, fresh roses, and celebrating our favorite little milestone.', photo: '' },
+        { id: 'tl5', date: '15 Oct 2026', emoji: '📸', title: 'Our Polaroid Day', note: 'Silly poses, candid smiles, and freezing our favorite expressions in snapshots.', photo: '' },
+        { id: 'tl6', date: '2 Jan 2027', emoji: '🎉', title: 'Happy 1st Anniversary!', note: '365 days of warmth, comfort, and endless love—and we are just getting started.', photo: '' }
+      ],
+
+      polaroids: [
+        { id: 'pol1', caption: 'By the Water ⛵', date: '18 Apr 2026', note: 'That sunset boat ride is still one of my happiest memories with you.', photo: '', emoji: '⛵' },
+        { id: 'pol2', caption: 'Sweetest Treats 🍦', date: '14 Feb 2026', note: 'You always make even a quick ice cream run feel like the best date.', photo: '', emoji: '🍦' },
+        { id: 'pol3', caption: 'Roses & Candlelight 🌹', date: '22 Jul 2026', note: 'Nothing beats seeing your face light up over cake and roses.', photo: '', emoji: '🌹' },
+        { id: 'pol4', caption: 'Cute Poses 📸', date: '15 Oct 2026', note: 'Our go-to silly smile snapshot—my absolute favorite frame.', photo: '', emoji: '📸' }
+      ],
+
+      mapPins: [
+        { id: 'pin1', lat: 25.2892, lng: 83.0067, icon: '⛵', title: 'Assi Ghat Boat Ride', location: 'Varanasi', date: '18 Apr 2026', note: 'Drifting along the river at sunset—pure magic with you beside me.', photos: [] },
+        { id: 'pin2', lat: 26.7606, lng: 83.3732, icon: '🍦', title: 'Sweet Ice Cream Stop', location: 'Gorakhpur', date: '14 Feb 2026', note: 'Where we always say "just one scoop" and somehow stay for an hour.', photos: [] },
+        { id: 'pin3', lat: 25.3176, lng: 82.9739, icon: '🌹', title: 'Candlelit Cake & Roses Evening', location: 'Varanasi', date: '22 Jul 2026', note: 'Soft lights, roses on the table, and the happiest smile.', photos: [] }
+      ],
+
+      coupons: [
+        { id: 'cp1', icon: '🍦', title: 'Ice Cream Run on Demand', desc: 'Your favorite flavor, extra toppings, zero excuses—anytime you crave it.', redeemed: false },
+        { id: 'cp2', icon: '⛵', title: 'Another Sunset Boat Ride', desc: 'Just the two of us by the water with snacks and a cozy playlist.', redeemed: false },
+        { id: 'cp3', icon: '🌹', title: 'Surprise Fresh Roses', desc: 'Redeem for a surprise bouquet delivered straight to your hands.', redeemed: false },
+        { id: 'cp4', icon: '🎬', title: 'Movie Night Your Choice', desc: 'You pick the film, the snacks, and the cozy blankets—no veto allowed.', redeemed: false },
+        { id: 'cp5', icon: '🍰', title: 'Candlelit Dessert Date', desc: 'Cake, warm lighting, and an evening dedicated just to celebrating us.', redeemed: false },
+        { id: 'cp6', icon: '👑', title: 'A Full Day Planned Around You', desc: 'From morning coffee to evening stroll, your wish is the itinerary.', redeemed: false }
+      ],
+
+      quiz: [
+        {
+          id: 'qz1',
+          question: 'When did our official love story begin?',
+          options: ['2 Jan 2026', '14 Feb 2026', '18 Apr 2026', '1 Jan 2026'],
+          answerIndex: 0,
+          rightMsg: 'Spot on! 2 Jan 2026 is forever my favorite date on the calendar.',
+          wrongMsg: 'Close! Hint: it was the very start of January 2026!'
+        },
+        {
+          id: 'qz2',
+          question: 'Which outing gave us one of our coziest memories on the water?',
+          options: ['A rainy train ride', 'Our peaceful boat trip', 'A snowy hike', 'A roller coaster'],
+          answerIndex: 1,
+          rightMsg: 'Yes! Nothing beats drifting on the water right next to you.',
+          wrongMsg: 'Haha nope! Think calm water and gentle ripples.'
+        },
+        {
+          id: 'qz3',
+          question: 'What sweet treat can instantly turn any day into a mini-date for us?',
+          options: ['Ice cream', 'Plain crackers', 'Bitter gourd', 'Dry toast'],
+          answerIndex: 0,
+          rightMsg: 'Always ice cream! Let us go grab a scoop soon.',
+          wrongMsg: 'Wait, really?! Definitely ice cream!'
+        },
+        {
+          id: 'qz4',
+          question: 'Which classic gesture made our milestone evening glow?',
+          options: ['A loud horn', 'Candlelit cake & roses', 'A math textbook', 'An alarm clock'],
+          answerIndex: 1,
+          rightMsg: 'You remember every sweet detail! Cake, candlelight, and roses.',
+          wrongMsg: 'No way—it was definitely our candlelit cake & roses!'
+        },
+        {
+          id: 'qz5',
+          question: 'What is my favorite part about Year 2 ahead?',
+          options: ['Doing it all with you', 'More inside jokes', 'New trips together', 'All of the above!'],
+          answerIndex: 3,
+          rightMsg: 'All of the above—every single day with you is the best part.',
+          wrongMsg: 'True, though the best answer is ALL of the above!'
+        }
+      ],
+
+      envelopes: [
+        { id: 'env1', title: 'Open when you miss me', badge: 'Warm Hug', message: 'Close your eyes for five seconds and imagine my hand holding yours. No matter how busy the day is, you are my favorite thought—call or text me right now and I will be right there.' },
+        { id: 'env2', title: 'Open when you are stressed', badge: 'Deep Breath', message: 'Pause everything for a minute. Take one slow breath in, and let it out. You are stronger and kinder than you realize, and you never have to carry anything alone while I am in your corner.' },
+        { id: 'env3', title: 'Open when you need a laugh', badge: 'Instant Smile', message: 'Remember our funniest unplanned moments and inside jokes? Picture me doing my worst dramatic impression right now just to earn one tiny giggle from you. Did it work?' },
+        { id: 'env4', title: 'Open when you cannot sleep', badge: 'Goodnight', message: 'Let your shoulders drop and let today drift away. Think about our calmest sunset together, count three sweet memories we made this year, and let yourself rest knowing how deeply you are loved.' }
+      ],
+
+      reasons: [
+        'The way your eyes light up when you talk about something you love.',
+        'How safe and peaceful I feel just sitting quietly beside you.',
+        'Your laugh—especially the real, unstoppable giggle.',
+        'The tiny thoughtful details you remember about me.',
+        'How you make even a quick ice cream run feel like a celebration.',
+        'The kindness you show to everyone around you.',
+        'How effortlessly you turn bad days into warm ones.',
+        'The way you look in candid photos when you do not know I am looking.',
+        'Your adorable excitement over little surprises.',
+        'How holding your hand instantly calms my whole mind.',
+        'Our inside jokes that nobody else could ever understand.',
+        'The warmth in your voice when you say hello.',
+        'How supportive you are of my dreams and plans.',
+        'The way you make every trip—big or small—unforgettable.',
+        'Your honest heart and genuine smile.',
+        'How cozy every evening feels when we are together.',
+        'The sweet messages you send out of the clear sky.',
+        'How you listen with your whole heart.',
+        'Your cute reactions to roses and handwritten notes.',
+        'The way you inspire me to be a better person every day.',
+        'How time flies whenever we start talking.',
+        'Your silly poses when we take pictures together.',
+        'The comfort of knowing you are always on my team.',
+        'How you notice little moments others rush past.',
+        'The sparkle you bring to every celebration.',
+        'Your patience, grace, and gentle strength.',
+        'How every favorite song reminds me of you now.',
+        'The way you make home feel like a person instead of a place.',
+        'How easy it is to be completely myself with you.',
+        'Your sweet smile right before you tell a joke.',
+        'The memories we made by the water that I replay in my head.',
+        'How lucky I feel every morning since January 2, 2026.',
+        'The way you celebrate even my smallest wins.',
+        'Your warm hugs that fix everything in three seconds.',
+        'How excited I am for every year still ahead of us.',
+        'Simply because you are you—and there is nobody else like you.'
+      ],
+
+      soundtrack: [
+        { id: 'sg1', title: 'Our Evening Stroll Melody', artist: 'Nostalgic Favorite', memory: 'Reminds me of our calm walks and laughing under evening lights.', notes: [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25] },
+        { id: 'sg2', title: 'Sunset on the Water', artist: 'Boat Trip Vibe', memory: 'Soft, dreamy, and tied forever to our cozy river rides.', notes: [440, 523.25, 659.25, 587.33, 523.25, 493.88, 440] },
+        { id: 'sg3', title: 'Playful Sing-Along Track', artist: 'Fun Bollywood Mood', memory: 'The song that gets us smiling and teasing each other every single time.', notes: [587.33, 659.25, 739.99, 880, 739.99, 659.25, 587.33] },
+        { id: 'sg4', title: 'Candlelight Slow Dance', artist: 'Anniversary Theme', memory: 'For quiet celebrations, roses, and holding each other close.', notes: [392, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88] }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let activeTab = 'home';
+    let activeSubTabs = { memories: 'timeline', play: 'coupons', keepsakes: 'jar' };
+    let resetArmed = false;
+    let sessionUnlocked = false;
+    let enteredPin = '';
+
+    // =========================================
+    // 1A. LOCAL VAULT (INDEXEDDB MIRROR & RECOVERY)
+    // Preserves previously added photos & texts across reloads and cloud sync
+    // =========================================
+    const VAULT_DB_NAME = 'OneYearOfUsVaultDB';
+    const VAULT_STORE = 'kv';
+    const VAULT_KEY = 'scrapbook_state';
+
+    function openVaultDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open(VAULT_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(VAULT_STORE)) {
+            db.createObjectStore(VAULT_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveLocalMirror() {
+      try {
+        const db = await openVaultDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(VAULT_STORE, 'readwrite');
+          tx.objectStore(VAULT_STORE).put(state, VAULT_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch (err) {
+        console.warn('Local vault save skipped:', err);
+      }
+    }
+
+    async function loadLocalMirror() {
+      try {
+        const db = await openVaultDB();
+        const saved = await new Promise((resolve, reject) => {
+          const tx = db.transaction(VAULT_STORE, 'readonly');
+          const req = tx.objectStore(VAULT_STORE).get(VAULT_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        return saved;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function scoreRecoveredState(obj) {
+      if (!obj || typeof obj !== 'object') return -1;
+      if (!Array.isArray(obj.timeline) && !Array.isArray(obj.polaroids) && !Array.isArray(obj.mapPins)) return -1;
+      let score = 0;
+      if (obj.coverPhoto) score += 20;
+      if (Array.isArray(obj.timeline)) {
+        score += obj.timeline.filter(t => t && t.photo).length * 10;
+        if (JSON.stringify(obj.timeline) !== JSON.stringify(DEFAULT_STATE.timeline)) score += 5;
+      }
+      if (Array.isArray(obj.polaroids)) {
+        score += obj.polaroids.filter(p => p && p.photo).length * 10;
+        if (JSON.stringify(obj.polaroids) !== JSON.stringify(DEFAULT_STATE.polaroids)) score += 5;
+      }
+      if (Array.isArray(obj.mapPins)) {
+        obj.mapPins.forEach(pin => {
+          if (pin && Array.isArray(pin.photos)) score += pin.photos.length * 10;
+          if (pin && pin.photo) score += 10;
+        });
+        if (JSON.stringify(obj.mapPins) !== JSON.stringify(DEFAULT_STATE.mapPins)) score += 5;
+      }
+      if (obj.coverHeadline && obj.coverHeadline !== DEFAULT_STATE.coverHeadline) score += 3;
+      if (obj.coverSubtitle && obj.coverSubtitle !== DEFAULT_STATE.coverSubtitle) score += 3;
+      if (obj.yourName && obj.yourName !== DEFAULT_STATE.yourName) score += 2;
+      if (obj.partnerName && obj.partnerName !== DEFAULT_STATE.partnerName) score += 2;
+      return score;
+    }
+
+    function unwrapCandidateState(record) {
+      if (!record || typeof record !== 'object') return null;
+      const candidates = [record, record.value, record.data, record.state];
+      for (const c of candidates) {
+        if (scoreRecoveredState(c) >= 0) return c;
+      }
+      return null;
+    }
+
+    // Automatically recover previously added photos & texts from earlier browser IndexedDB stores
+    async function recoverPreviousScrapbookData() {
+      if (!window.indexedDB || typeof indexedDB.databases !== 'function') return null;
+      try {
+        const dbs = await indexedDB.databases();
+        let bestState = null;
+        let bestScore = 0;
+
+        for (const info of dbs) {
+          const name = info && info.name;
+          if (!name || name === VAULT_DB_NAME) continue;
+          if (/firebase|firestore/i.test(name)) continue;
+
+          try {
+            const db = await new Promise((resolve, reject) => {
+              const req = indexedDB.open(name);
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => reject(req.error);
+            });
+
+            const storeNames = Array.from(db.objectStoreNames || []);
+            for (const storeName of storeNames) {
+              try {
+                const records = await new Promise((resolve) => {
+                  const tx = db.transaction(storeName, 'readonly');
+                  const req = tx.objectStore(storeName).getAll();
+                  req.onsuccess = () => resolve(req.result || []);
+                  req.onerror = () => resolve([]);
+                });
+                for (const rec of records) {
+                  const candidate = unwrapCandidateState(rec);
+                  const sc = scoreRecoveredState(candidate);
+                  if (sc > bestScore) {
+                    bestScore = sc;
+                    bestState = candidate;
+                  }
+                }
+              } catch (e) {
+                // Skip unreadable store
+              }
+            }
+            db.close();
+          } catch (e) {
+            // Skip unreadable DB
+          }
+        }
+        return bestState;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function extractCoreSnapshot(src) {
+      return {
+        appTitle: src.appTitle,
+        yourName: src.yourName,
+        partnerName: src.partnerName,
+        startDateTime: src.startDateTime,
+        coverCaption: src.coverCaption,
+        coverHeadline: src.coverHeadline,
+        coverSubtitle: src.coverSubtitle,
+        passcode: src.passcode || '',
+        coupons: src.coupons || [],
+        quiz: src.quiz || [],
+        envelopes: src.envelopes || [],
+        reasons: src.reasons || [],
+        soundtrack: src.soundtrack || []
+      };
+    }
+
+    function isSectionCustomized(sectionKey, src) {
+      if (!src) return false;
+      if (sectionKey === 'core') {
+        return JSON.stringify(extractCoreSnapshot(src)) !== JSON.stringify(extractCoreSnapshot(DEFAULT_STATE));
+      }
+      if (sectionKey === 'cover') {
+        return Boolean(src.coverPhoto);
+      }
+      if (sectionKey === 'moment_adarsh') {
+        return Boolean(src.moment ? src.moment.photo : (src.dailyUpdates && src.dailyUpdates.adarsh && src.dailyUpdates.adarsh.photo));
+      }
+      if (sectionKey === 'moment_rakhi') {
+        return Boolean(src.moment ? src.moment.photo : (src.dailyUpdates && src.dailyUpdates.rakhi && src.dailyUpdates.rakhi.photo));
+      }
+      if (sectionKey === 'timeline') {
+        const arr = Array.isArray(src.items) ? src.items : (Array.isArray(src.timeline) ? src.timeline : []);
+        return arr.some(x => x && x.photo) || JSON.stringify(arr) !== JSON.stringify(DEFAULT_STATE.timeline);
+      }
+      if (sectionKey === 'polaroids') {
+        const arr = Array.isArray(src.items) ? src.items : (Array.isArray(src.polaroids) ? src.polaroids : []);
+        return arr.some(x => x && x.photo) || JSON.stringify(arr) !== JSON.stringify(DEFAULT_STATE.polaroids);
+      }
+      if (sectionKey === 'mapPins') {
+        const arr = Array.isArray(src.items) ? src.items : (Array.isArray(src.mapPins) ? src.mapPins : []);
+        return arr.some(p => p && Array.isArray(p.photos) && p.photos.length > 0) || JSON.stringify(arr) !== JSON.stringify(DEFAULT_STATE.mapPins);
+      }
+      return false;
+    }
+
+    function mergeItemsPreservingPhotos(localArr, remoteArr, isMapPins) {
+      const mergedMap = new Map();
+      (localArr || []).forEach(item => {
+        if (item && item.id) mergedMap.set(item.id, item);
+      });
+      (remoteArr || []).forEach(rItem => {
+        if (!rItem || !rItem.id) return;
+        const lItem = mergedMap.get(rItem.id);
+        if (!lItem) {
+          mergedMap.set(rItem.id, rItem);
+        } else if (isMapPins) {
+          const photoMap = new Map();
+          (lItem.photos || []).forEach(ph => ph && ph.id && photoMap.set(ph.id, ph));
+          (rItem.photos || []).forEach(ph => ph && ph.id && photoMap.set(ph.id, ph));
+          mergedMap.set(rItem.id, { ...lItem, ...rItem, photos: Array.from(photoMap.values()) });
+        } else {
+          mergedMap.set(rItem.id, { ...lItem, ...rItem, photo: rItem.photo || lItem.photo || '' });
+        }
+      });
+      return Array.from(mergedMap.values());
+    }
+
+    function migrateState(s) {
+      if (typeof s.passcode !== 'string') s.passcode = '';
+      if (!s.dailyUpdates || typeof s.dailyUpdates !== 'object') {
+        s.dailyUpdates = { adarsh: null, rakhi: null };
+      } else {
+        if (s.dailyUpdates.adarsh === undefined) s.dailyUpdates.adarsh = null;
+        if (s.dailyUpdates.rakhi === undefined) s.dailyUpdates.rakhi = null;
+      }
+      if (Array.isArray(s.mapPins)) {
+        s.mapPins = s.mapPins.map(p => ({
+          id: p.id || ('pin' + Date.now() + Math.random()),
+          lat: typeof p.lat === 'number' ? p.lat : 25.2892,
+          lng: typeof p.lng === 'number' ? p.lng : 83.0067,
+          icon: p.icon || '📍',
+          title: p.title || 'Memory Spot',
+          location: p.location || p.date || 'Our Spot',
+          date: p.date || '',
+          note: p.note || '',
+          photos: Array.isArray(p.photos)
+            ? p.photos
+            : (p.photo ? [{ id: 'ph' + Date.now(), dataUrl: p.photo, caption: p.title || '' }] : [])
+        }));
+      }
+      return s;
+    }
+
+    function saveState(section) {
+      // Always persist locally in IndexedDB mirror so photos & texts are never lost
+      saveLocalMirror();
+
+      const target = section || 'all';
+      if (!window.CloudSync) return;
+      const status = window.CloudSync.getStatus();
+      if (!status.ready) return;
+
+      if (target === 'all') {
+        window.CloudSync.pushAll(state);
+      } else {
+        window.CloudSync.pushSection(target, state);
+      }
+    }
+
+    function updateCloudBadge(info) {
+      const dot = document.getElementById('cloudStatusDot');
+      const label = document.getElementById('cloudStatusLabel');
+      const btn = document.getElementById('cloudStatusBtn');
+      if (!dot || !label || !btn) return;
+
+      if (info.status === 'live') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
+        label.textContent = 'Live';
+        btn.className = 'touch-btn px-2.5 rounded-xl bg-paperalt border border-accent2/50 text-[11px] font-bold text-accent1 flex items-center gap-1 active:scale-95 transition';
+      } else if (info.status === 'connecting') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse inline-block';
+        label.textContent = 'Sync...';
+        btn.className = 'touch-btn px-2.5 rounded-xl bg-paperalt border border-accent2/45 text-[11px] font-bold text-inksoft flex items-center gap-1 active:scale-95 transition';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-primary inline-block';
+        label.textContent = 'Setup';
+        btn.className = 'touch-btn px-2.5 rounded-xl bg-primarysoft border border-primary/35 text-[11px] font-bold text-primary flex items-center gap-1 active:scale-95 transition';
+      }
+    }
+
+    function applyRemoteSection(sectionKey, data, isInitialLoad) {
+      // On initial load, never let default/empty cloud placeholders overwrite previously added local photos or texts
+      if (isInitialLoad) {
+        const localCustom = isSectionCustomized(sectionKey, state);
+        const remoteCustom = isSectionCustomized(sectionKey, data);
+        if (localCustom && !remoteCustom) {
+          if (window.CloudSync && window.CloudSync.getStatus().ready) {
+            window.CloudSync.pushSection(sectionKey, state);
+          }
+          return;
+        }
+      }
+
+      if (sectionKey === 'core') {
+        state.appTitle = data.appTitle || state.appTitle;
+        state.yourName = data.yourName || state.yourName;
+        state.partnerName = data.partnerName || state.partnerName;
+        state.startDateTime = data.startDateTime || state.startDateTime;
+        state.coverCaption = data.coverCaption !== undefined ? data.coverCaption : state.coverCaption;
+        state.coverHeadline = data.coverHeadline !== undefined ? data.coverHeadline : state.coverHeadline;
+        state.coverSubtitle = data.coverSubtitle !== undefined ? data.coverSubtitle : state.coverSubtitle;
+        state.passcode = typeof data.passcode === 'string' ? data.passcode : '';
+        if (Array.isArray(data.coupons)) state.coupons = data.coupons;
+        if (Array.isArray(data.quiz)) state.quiz = data.quiz;
+        if (Array.isArray(data.envelopes)) state.envelopes = data.envelopes;
+        if (Array.isArray(data.reasons)) state.reasons = data.reasons;
+        if (Array.isArray(data.soundtrack)) state.soundtrack = data.soundtrack;
+
+        renderHome();
+        renderCoupons();
+        renderEnvelopes();
+        renderReasonsCount();
+        renderSoundtrack();
+        checkPasscodeLock();
+      } else if (sectionKey === 'cover') {
+        if (!isInitialLoad || data.coverPhoto) {
+          state.coverPhoto = data.coverPhoto || '';
+        }
+        renderHome();
+      } else if (sectionKey === 'moment_adarsh' || sectionKey === 'moment_rakhi') {
+        const who = sectionKey === 'moment_adarsh' ? 'adarsh' : 'rakhi';
+        if (!state.dailyUpdates) state.dailyUpdates = { adarsh: null, rakhi: null };
+        if (!isInitialLoad || (data.moment && data.moment.photo)) {
+          state.dailyUpdates[who] = data.moment || null;
+        }
+        purgeExpiredMoments(true);
+        renderDailyUpdates();
+        if (!isInitialLoad && state.dailyUpdates[who] && state.dailyUpdates[who].photo) {
+          showToast('📸 ' + (who === 'adarsh' ? 'Adarsh' : 'Rakhi') + ' shared a new 6h Moment!');
+        }
+      } else if (sectionKey === 'timeline') {
+        if (Array.isArray(data.items)) {
+          state.timeline = (isInitialLoad && isSectionCustomized('timeline', state))
+            ? mergeItemsPreservingPhotos(state.timeline, data.items, false)
+            : data.items;
+          renderTimeline();
+        }
+      } else if (sectionKey === 'polaroids') {
+        if (Array.isArray(data.items)) {
+          state.polaroids = (isInitialLoad && isSectionCustomized('polaroids', state))
+            ? mergeItemsPreservingPhotos(state.polaroids, data.items, false)
+            : data.items;
+          renderPolaroids();
+        }
+      } else if (sectionKey === 'mapPins') {
+        if (Array.isArray(data.items)) {
+          state.mapPins = (isInitialLoad && isSectionCustomized('mapPins', state))
+            ? mergeItemsPreservingPhotos(state.mapPins, data.items, true)
+            : data.items;
+          renderMapPins();
+        }
+      }
+
+      saveLocalMirror();
+    }
+
+    // =========================================
+    // 1B. 4-DIGIT PRIVACY PASSCODE LOCK
+    // =========================================
+    function checkPasscodeLock() {
+      const overlay = document.getElementById('pinLockOverlay');
+      if (!overlay) return;
+      if (state.passcode && state.passcode.length === 4 && !sessionUnlocked) {
+        enteredPin = '';
+        renderPinDots();
+        document.getElementById('pinErrorMsg').textContent = '';
+        overlay.classList.remove('hidden');
+      } else {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function renderPinDots() {
+      document.querySelectorAll('#pinDots .pin-dot').forEach((dot, idx) => {
+        if (idx < enteredPin.length) {
+          dot.className = 'pin-dot w-4 h-4 rounded-full border-2 border-white bg-white transition scale-110';
+        } else {
+          dot.className = 'pin-dot w-4 h-4 rounded-full border-2 border-white/75 transition';
+        }
+      });
+    }
+
+    function pressPinKey(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      renderPinDots();
+      document.getElementById('pinErrorMsg').textContent = '';
+
+      if (enteredPin.length === 4) {
+        if (enteredPin === state.passcode) {
+          sessionUnlocked = true;
+          document.getElementById('pinLockOverlay').classList.add('hidden');
+          showToast('🔓 Welcome back!');
+        } else {
+          document.getElementById('pinErrorMsg').textContent = 'Wrong passcode — try again!';
+          setTimeout(() => {
+            enteredPin = '';
+            renderPinDots();
+          }, 420);
+        }
+      }
+    }
+
+    function backspacePinKey() {
+      enteredPin = enteredPin.slice(0, -1);
+      renderPinDots();
+    }
+
+    function clearPinInput() {
+      enteredPin = '';
+      renderPinDots();
+      document.getElementById('pinErrorMsg').textContent = '';
+    }
+
+    function lockScrapbookNow() {
+      if (!state.passcode || state.passcode.length !== 4) {
+        showToast('Set a 4-digit passcode first!');
+        return;
+      }
+      sessionUnlocked = false;
+      closeSheet();
+      checkPasscodeLock();
+    }
+
+    function copyTextSafe(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg || 'Copied!');
+      } catch (err) {
+        showToast('Copy not supported on this browser.');
+      }
+    }
+
+    function openCloudSyncSheet() {
+      const info = window.CloudSync ? window.CloudSync.getStatus() : { status: 'local', message: 'Offline mode', roomCode: 'adarsh-rakhi-year1', userId: '', ready: false };
+      const statusBadge = info.status === 'live'
+        ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">● Live Cloud Sync Active</span>'
+        : (info.status === 'connecting'
+          ? '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">● Connecting...</span>'
+          : '<span class="px-2.5 py-1 rounded-full bg-primarysoft text-primary text-[11px] font-bold">● Cloud Keys Needed for External Host</span>');
+
+      openSheet('Cloud Sync & Privacy ☁️', `
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-paperbg border border-accent2/45 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-ink">Sync Status</span>
+              ${statusBadge}
+            </div>
+            <p class="text-xs text-inksoft font-semibold">${esc(info.message)}</p>
+            ${info.userId ? `
+              <div class="pt-1 border-t border-dashed border-accent2/40">
+                <div class="text-[10px] font-bold uppercase text-accent1">Your Device Session ID</div>
+                <div class="text-[11px] font-mono text-ink break-all bg-paper p-2 rounded-lg border border-accent2/30 mt-1">${esc(info.userId)}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Shared Couple Sync Code -->
+          <form onsubmit="saveSyncRoomCode(event)" class="p-3.5 rounded-2xl bg-paper border border-accent2/45 space-y-2.5">
+            <div>
+              <div class="text-xs font-bold text-ink">Shared Couple Sync Code</div>
+              <p class="text-[11px] text-inksoft font-semibold">Enter the exact same code on both Adarsh's &amp; Rakhi's phones so Daily Updates and photos sync live.</p>
+            </div>
+            <div class="flex gap-2">
+              <input id="syncRoomInput" type="text" value="${esc(info.roomCode)}" placeholder="e.g., adarsh-rakhi-year1"
+                class="flex-1 px-3 py-2 rounded-xl bg-paperbg border border-accent2/45 text-sm font-bold" required />
+              <button type="button" onclick="copyTextSafe(document.getElementById('syncRoomInput').value, '📋 Sync code copied!')"
+                class="touch-btn px-3 rounded-xl bg-paperalt text-accent1 text-xs font-bold shrink-0">Copy</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="submit" class="touch-btn rounded-xl bg-accent1 text-white text-xs font-bold">Connect Code</button>
+              <button type="button" onclick="forcePushCloudSync()" class="touch-btn rounded-xl bg-primary text-white text-xs font-bold">☁️ Sync Now</button>
+            </div>
+          </form>
+
+          <!-- Optional 4-Digit Privacy Passcode -->
+          <form onsubmit="savePasscodeSetting(event)" class="p-3.5 rounded-2xl bg-paper border border-accent2/45 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="text-xs font-bold text-ink">4-Digit Privacy Passcode 🔒</div>
+              <span class="text-[11px] font-bold ${state.passcode ? 'text-primary' : 'text-inksoft'}">
+                ${state.passcode ? 'Enabled' : 'Off'}
+              </span>
+            </div>
+            <p class="text-[11px] text-inksoft font-semibold">Protect your memories when hosted online (for example, <strong>0201</strong>). Leave blank to turn off.</p>
+            <input id="pinSettingInput" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" value="${esc(state.passcode || '')}"
+              placeholder="4 digits (e.g., 0201)" class="w-full px-3.5 py-2 rounded-xl bg-paperbg border border-accent2/45 tracking-widest font-bold text-center" />
+            <div class="grid grid-cols-2 gap-2">
+              <button type="submit" class="touch-btn rounded-xl bg-primary text-white text-xs font-bold">Save Passcode</button>
+              ${state.passcode ? `
+                <button type="button" onclick="clearPasscodeSetting()" class="touch-btn rounded-xl bg-primarysoft text-primarydeep text-xs font-bold">Turn Off PIN</button>
+              ` : `
+                <button type="button" onclick="lockScrapbookNow()" class="touch-btn rounded-xl bg-paperalt text-accent1 text-xs font-bold">🔒 Test Lock</button>
+              `}
+            </div>
+            ${state.passcode ? `
+              <button type="button" onclick="lockScrapbookNow()" class="touch-btn w-full rounded-xl bg-paperalt text-accent1 text-xs font-bold">🔒 Lock Scrapbook Now</button>
+            ` : ''}
+          </form>
+
+          ${info.status !== 'live' ? `
+            <div class="p-3 rounded-xl bg-primarysoft/70 border border-primary/25 text-[11px] text-ink font-semibold leading-relaxed">
+              <strong>Uploading to Netlify or GitHub Pages?</strong> Open <code>index.html</code>, find <code>EXTERNAL_CLOUD_CONFIG</code> near the bottom, and paste your cloud project keys so both phones sync live!
+            </div>
+          ` : ''}
+        </div>
+      `);
+    }
+
+    function saveSyncRoomCode(e) {
+      e.preventDefault();
+      const val = document.getElementById('syncRoomInput').value.trim();
+      if (!val || !window.CloudSync) return;
+      const clean = window.CloudSync.changeRoom(val);
+      showToast('☁️ Switched to code: ' + clean);
+      openCloudSyncSheet();
+    }
+
+    async function forcePushCloudSync() {
+      if (!window.CloudSync) return;
+      const info = window.CloudSync.getStatus();
+      if (!info.ready) {
+        showToast('Cloud keys not configured yet.');
+        return;
+      }
+      showToast('☁️ Syncing everything...');
+      const ok = await window.CloudSync.pushAll(state);
+      showToast(ok ? '✅ All memories synced to cloud!' : '⚠️ Some items could not sync.');
+    }
+
+    function savePasscodeSetting(e) {
+      e.preventDefault();
+      const raw = document.getElementById('pinSettingInput').value.replace(/\D/g, '').slice(0, 4);
+      if (raw.length > 0 && raw.length !== 4) {
+        showToast('Please enter exactly 4 digits.');
+        return;
+      }
+      state.passcode = raw;
+      sessionUnlocked = true;
+      saveState('core');
+      showToast(raw ? '🔒 4-digit passcode saved!' : '🔓 Passcode turned off.');
+      openCloudSyncSheet();
+    }
+
+    function clearPasscodeSetting() {
+      state.passcode = '';
+      sessionUnlocked = true;
+      saveState('core');
+      showToast('🔓 Passcode removed.');
+      openCloudSyncSheet();
+    }
+
+    function esc(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================
+    // 2. NAVIGATION, SHEETS, TOAST & CONFETTI
+    // =========================================
+    function switchTab(tab, optionalSub) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tab);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === tab;
+        btn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition ' +
+          (isActive ? 'bg-primarysoft text-primary' : 'text-inksoft hover:bg-paperbg');
+      });
+
+      document.getElementById('mainScroll').scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tab !== 'home') {
+        const sub = optionalSub || activeSubTabs[tab];
+        switchSubTab(tab, sub);
+      }
+    }
+
+    function switchSubTab(parent, sub) {
+      activeSubTabs[parent] = sub;
+      const parentEl = document.getElementById('tab-' + parent);
+      if (!parentEl) return;
+
+      parentEl.querySelectorAll('.sub-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('sub-' + parent + '-' + sub);
+      if (target) target.classList.remove('hidden');
+
+      parentEl.querySelectorAll('.sub-btn').forEach(btn => {
+        const isActive = btn.dataset.sub === (parent + '-' + sub);
+        btn.className = 'sub-btn py-2 rounded-xl text-xs font-bold transition ' +
+          (isActive ? 'bg-primary text-white shadow-sm' : 'text-inksoft hover:bg-paperbg');
+      });
+
+      if (parent === 'play' && sub === 'coupons') setTimeout(initScratchCanvases, 30);
+      if (parent === 'memories' && sub === 'map') setTimeout(ensureMapReady, 60);
+    }
+
+    function openSheet(title, htmlContent) {
+      resetArmed = false;
+      document.getElementById('sheetTitle').textContent = title;
+      document.getElementById('sheetBody').innerHTML = htmlContent;
+      document.getElementById('sheetOverlay').classList.remove('hidden');
+    }
+
+    function closeSheet() {
+      document.getElementById('sheetOverlay').classList.add('hidden');
+      resetArmed = false;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const shell = document.getElementById('appShell');
+      canvas.width = shell.clientWidth;
+      canvas.height = shell.clientHeight;
+      const ctx = canvas.getContext('2d');
+      const colors = ['#D81B60', '#1E40AF', '#60A5FA', '#F472B6', '#3B82F6', '#FFFFFF'];
+      const pieces = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -15 - Math.random() * 80,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: 2.5 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    function compressImage(file, maxSize) {
+      const limit = maxSize || 700;
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > limit) {
+              h = (h * limit) / w;
+              w = limit;
+            } else if (h > limit) {
+              w = (w * limit) / h;
+              h = limit;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================
+    // 3. HOME COVER & LIVE COUNTER
+    // =========================================
+    function renderHome() {
+      document.getElementById('headerTitle').textContent = state.appTitle;
+      document.getElementById('headerNames').textContent = state.yourName + ' & ' + state.partnerName;
+      document.getElementById('coverCaptionText').textContent = state.coverCaption;
+      document.getElementById('coverHeadline').textContent = state.coverHeadline;
+      document.getElementById('coverSubtitle').textContent = state.coverSubtitle;
+
+      const img = document.getElementById('coverPhotoImg');
+      const ph = document.getElementById('coverPhotoPlaceholder');
+      if (state.coverPhoto) {
+        img.src = state.coverPhoto;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        ph.classList.remove('hidden');
+      }
+
+      const start = new Date(state.startDateTime || '2026-01-02T10:00');
+      if (!isNaN(start.getTime())) {
+        const formatted = start.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        document.getElementById('sinceDateLabel').textContent = formatted;
+      }
+      updateCounter();
+    }
+
+    function updateCounter() {
+      const start = new Date(state.startDateTime || '2026-01-02T10:00');
+      const now = new Date();
+      if (isNaN(start.getTime())) return;
+
+      const diffMs = Math.max(0, now.getTime() - start.getTime());
+      const totalSecs = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSecs / 86400);
+      const hours = Math.floor((totalSecs % 86400) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+
+      document.getElementById('cntDays').textContent = days;
+      document.getElementById('cntHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cntMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cntSecs').textContent = String(secs).padStart(2, '0');
+
+      // Smart upcoming anniversary milestone calculation
+      let yearNum = 1;
+      let nextAnniv = new Date(start);
+      nextAnniv.setFullYear(start.getFullYear() + yearNum);
+      while (nextAnniv <= now) {
+        yearNum++;
+        nextAnniv = new Date(start);
+        nextAnniv.setFullYear(start.getFullYear() + yearNum);
+      }
+      const prevAnniv = new Date(nextAnniv);
+      prevAnniv.setFullYear(nextAnniv.getFullYear() - 1);
+
+      const cycleTotal = Math.max(1, nextAnniv.getTime() - prevAnniv.getTime());
+      const cycleDone = Math.max(0, now.getTime() - prevAnniv.getTime());
+      const pct = Math.min(100, Math.max(4, (cycleDone / cycleTotal) * 100));
+      const daysLeft = Math.ceil((nextAnniv.getTime() - now.getTime()) / 86400000);
+
+      const ordinal = yearNum === 1 ? '1st' : (yearNum === 2 ? '2nd' : (yearNum === 3 ? '3rd' : yearNum + 'th'));
+      const targetStr = nextAnniv.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      document.getElementById('nextMilestoneLabel').textContent = ordinal + ' Anniversary • ' + targetStr;
+      document.getElementById('nextMilestoneDays').textContent = daysLeft + (daysLeft === 1 ? ' day left' : ' days left');
+      document.getElementById('milestoneBar').style.width = pct.toFixed(1) + '%';
+      document.getElementById('milestoneSubtext').textContent = pct.toFixed(1) + '% through Year ' + yearNum + ' together';
+    }
+
+    function openCoverEditSheet() {
+      openSheet('Edit Cover Text', `
+        <form onsubmit="saveCoverEdit(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-accent1 mb-1">Polaroid Caption</label>
+            <input id="editCoverCaption" type="text" value="${esc(state.coverCaption)}" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-accent1 mb-1">Cover Headline</label>
+            <input id="editCoverHeadline" type="text" value="${esc(state.coverHeadline)}" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-accent1 mb-1">Cover Note</label>
+            <textarea id="editCoverSubtitle" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required>${esc(state.coverSubtitle)}</textarea>
+          </div>
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl bg-primary text-white text-sm font-bold">Save Cover ✨</button>
+        </form>
+      `);
+    }
+
+    function saveCoverEdit(e) {
+      e.preventDefault();
+      state.coverCaption = document.getElementById('editCoverCaption').value.trim();
+      state.coverHeadline = document.getElementById('editCoverHeadline').value.trim();
+      state.coverSubtitle = document.getElementById('editCoverSubtitle').value.trim();
+      saveState('core');
+      renderHome();
+      closeSheet();
+      showToast('✨ Cover updated!');
+    }
+
+    // =========================================
+    // 3B. DAILY UPDATES (6-HOUR MOMENTS & CAMERA)
+    // =========================================
+    const MOMENT_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+    const MOMENT_PROFILES = [
+      { key: 'adarsh', name: 'Adarsh', initial: 'A', tint: 'from-accent1 to-accent3' },
+      { key: 'rakhi', name: 'Rakhi', initial: 'R', tint: 'from-primary to-primarydeep' }
+    ];
+
+    let cameraTargetPerson = null;
+    let cameraStream = null;
+    let cameraFacingMode = 'user';
+    let capturedMomentDataUrl = '';
+    let activeViewerPerson = null;
+
+    // Permanently delete any moment older than 6 hours
+    // Permanently delete any moment older than 6 hours (locally & in cloud)
+    function purgeExpiredMoments(shouldSave) {
+      if (!state.dailyUpdates) state.dailyUpdates = { adarsh: null, rakhi: null };
+      const now = Date.now();
+      let changed = false;
+
+      MOMENT_PROFILES.forEach(({ key }) => {
+        const m = state.dailyUpdates[key];
+        if (m && (!m.expiresAt || now >= m.expiresAt)) {
+          state.dailyUpdates[key] = null;
+          changed = true;
+          if (shouldSave && window.CloudSync) {
+            window.CloudSync.clearMomentDoc(key);
+          }
+          if (activeViewerPerson === key) {
+            closeMomentViewer();
+            showToast('⏳ 6 hours passed — moment expired & deleted.');
+          }
+        }
+      });
+
+      if (changed && shouldSave) {
+        saveLocalMirror();
+      }
+
+      return changed;
+    }
+
+    function formatRemainingShort(ms) {
+      const clamped = Math.max(0, ms);
+      const totalMins = Math.ceil(clamped / 60000);
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      if (hrs > 0) return hrs + 'h ' + mins + 'm left';
+      if (totalMins > 1) return totalMins + 'm left';
+      const secs = Math.max(1, Math.ceil(clamped / 1000));
+      return secs + 's left';
+    }
+
+    function formatTimeAgo(ts) {
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return 'Just now';
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return mins + 'm ago';
+      const hrs = Math.floor(mins / 60);
+      return hrs + 'h ' + (mins % 60) + 'm ago';
+    }
+
+    function renderDailyUpdates() {
+      const tray = document.getElementById('dailyUpdatesTray');
+      if (!tray) return;
+      const now = Date.now();
+
+      tray.innerHTML = MOMENT_PROFILES.map(p => {
+        const moment = state.dailyUpdates ? state.dailyUpdates[p.key] : null;
+        const isActive = moment && moment.photo && now < moment.expiresAt;
+        const remaining = isActive ? formatRemainingShort(moment.expiresAt - now) : '';
+        const bubbleText = isActive
+          ? (moment.caption ? esc(moment.caption) : '⏳ ' + remaining)
+          : 'Tap to snap 📷';
+
+        return `
+          <div class="flex flex-col items-center text-center bg-paperbg/70 rounded-2xl p-3 pt-2 border border-accent2/30 relative">
+            <!-- Instagram Inbox Note-Style Bubble -->
+            <div onclick="handleMomentTap('${p.key}')" class="moment-bubble px-2.5 py-1 rounded-xl text-[11px] font-bold ${isActive ? 'text-ink' : 'text-inksoft'} max-w-[140px] truncate mb-2 cursor-pointer active:scale-95 transition">
+              ${bubbleText}
+            </div>
+
+            <!-- Circular Avatar / Moment Preview -->
+            <div class="relative">
+              <button onclick="handleMomentTap('${p.key}')" aria-label="${p.name}'s Daily Update"
+                class="w-20 h-20 rounded-full flex items-center justify-center active:scale-95 transition ${isActive ? 'moment-ring-active' : 'moment-ring-empty'}">
+                <div class="w-full h-full rounded-full overflow-hidden bg-paper border-2 border-white flex items-center justify-center">
+                  ${isActive
+                    ? `<img src="${moment.photo}" alt="${p.name}'s moment" class="w-full h-full object-cover" />`
+                    : `<div class="w-full h-full bg-gradient-to-br ${p.tint} flex flex-col items-center justify-center text-white">
+                         <span class="font-serif text-xl font-bold leading-none">${p.initial}</span>
+                         <span class="text-[10px] opacity-90 mt-0.5">No shot</span>
+                       </div>`
+                  }
+                </div>
+              </button>
+
+              <!-- Direct Camera Capture Badge -->
+              <button onclick="openCameraModal('${p.key}')" title="Take photo for ${p.name}" aria-label="Open camera for ${p.name}"
+                class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-primary text-white border-2 border-white shadow-md flex items-center justify-center text-xs active:scale-90 transition">
+                📷
+              </button>
+            </div>
+
+            <!-- Name & Live Countdown / Action -->
+            <div class="mt-2">
+              <div class="font-serif font-bold text-sm text-ink leading-tight">${p.name}</div>
+              <div id="momentStatus-${p.key}" class="text-[10px] font-bold ${isActive ? 'text-primary' : 'text-inksoft/80'} mt-0.5">
+                ${isActive ? '⏳ ' + remaining : 'Share a moment'}
+              </div>
+            </div>
+
+            ${isActive ? `
+              <div class="flex items-center gap-1.5 mt-2 w-full">
+                <button onclick="openMomentViewer('${p.key}')" class="flex-1 py-1.5 rounded-xl bg-paper border border-accent2/45 text-[11px] font-bold text-accent1 active:scale-95 transition">
+                  View
+                </button>
+                <button onclick="downloadActiveMoment('${p.key}')" title="Download photo" class="px-2.5 py-1.5 rounded-xl bg-primarysoft text-[11px] font-bold text-primary active:scale-95 transition">
+                  💾
+                </button>
+              </div>
+            ` : `
+              <button onclick="openCameraModal('${p.key}')" class="mt-2 w-full py-1.5 rounded-xl bg-accent1 text-white text-[11px] font-bold active:scale-95 transition">
+                + Take Shot
+              </button>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function tickDailyUpdates() {
+      const purged = purgeExpiredMoments(true);
+      if (purged) {
+        renderDailyUpdates();
+        return;
+      }
+      const now = Date.now();
+      MOMENT_PROFILES.forEach(({ key }) => {
+        const m = state.dailyUpdates ? state.dailyUpdates[key] : null;
+        if (m && now < m.expiresAt) {
+          const leftMs = m.expiresAt - now;
+          const statusEl = document.getElementById('momentStatus-' + key);
+          if (statusEl) statusEl.textContent = '⏳ ' + formatRemainingShort(leftMs);
+
+          if (activeViewerPerson === key) {
+            const pct = Math.max(0, Math.min(100, (leftMs / MOMENT_TTL_MS) * 100));
+            const bar = document.getElementById('viewerProgressBar');
+            const cd = document.getElementById('viewerCountdown');
+            const ago = document.getElementById('viewerPostedAgo');
+            if (bar) bar.style.width = pct.toFixed(2) + '%';
+            if (cd) cd.textContent = '⏳ ' + formatRemainingShort(leftMs);
+            if (ago) ago.textContent = formatTimeAgo(m.createdAt);
+          }
+        }
+      });
+    }
+
+    function handleMomentTap(personKey) {
+      purgeExpiredMoments(true);
+      const m = state.dailyUpdates ? state.dailyUpdates[personKey] : null;
+      if (m && m.photo && Date.now() < m.expiresAt) {
+        openMomentViewer(personKey);
+      } else {
+        openCameraModal(personKey);
+      }
+    }
+
+    async function openCameraModal(personKey) {
+      cameraTargetPerson = personKey;
+      capturedMomentDataUrl = '';
+      const profile = MOMENT_PROFILES.find(p => p.key === personKey);
+      document.getElementById('cameraPersonLabel').textContent = (profile ? profile.name : personKey) + "'s Moment";
+      document.getElementById('momentCaptionInput').value = '';
+      document.getElementById('cameraLiveStage').classList.remove('hidden');
+      document.getElementById('cameraPreviewStage').classList.add('hidden');
+      document.getElementById('cameraFallbackBox').classList.add('hidden');
+      document.getElementById('cameraOverlay').classList.remove('hidden');
+
+      await startCameraStream();
+    }
+
+    async function startCameraStream() {
+      stopCameraStream();
+      const video = document.getElementById('cameraVideo');
+      const fallback = document.getElementById('cameraFallbackBox');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        fallback.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: cameraFacingMode }, width: { ideal: 1080 }, height: { ideal: 1440 } },
+          audio: false
+        });
+        video.srcObject = cameraStream;
+        fallback.classList.add('hidden');
+      } catch (err) {
+        console.warn('Camera access fallback:', err);
+        fallback.classList.remove('hidden');
+      }
+    }
+
+    function stopCameraStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById('cameraVideo');
+      if (video) video.srcObject = null;
+    }
+
+    async function flipCamera() {
+      cameraFacingMode = cameraFacingMode === 'user' ? 'environment' : 'user';
+      if (!document.getElementById('cameraLiveStage').classList.contains('hidden')) {
+        await startCameraStream();
+      }
+    }
+
+    function captureCameraShot() {
+      const video = document.getElementById('cameraVideo');
+      if (!cameraStream || !video.videoWidth || !video.videoHeight) {
+        document.getElementById('cameraFallbackInput').click();
+        return;
+      }
+
+      const maxDim = 820;
+      let w = video.videoWidth;
+      let h = video.videoHeight;
+      if (w > h && w > maxDim) {
+        h = Math.round((h * maxDim) / w);
+        w = maxDim;
+      } else if (h > maxDim) {
+        w = Math.round((w * maxDim) / h);
+        h = maxDim;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (cameraFacingMode === 'user') {
+        ctx.translate(w, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(video, 0, 0, w, h);
+
+      capturedMomentDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      stopCameraStream();
+      showCapturedPreview(capturedMomentDataUrl);
+    }
+
+    async function handleFallbackCameraFile(e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      capturedMomentDataUrl = await compressImage(file, 820);
+      stopCameraStream();
+      showCapturedPreview(capturedMomentDataUrl);
+    }
+
+    function showCapturedPreview(dataUrl) {
+      document.getElementById('capturedPhotoImg').src = dataUrl;
+      document.getElementById('cameraLiveStage').classList.add('hidden');
+      document.getElementById('cameraPreviewStage').classList.remove('hidden');
+    }
+
+    async function retakeCameraShot() {
+      capturedMomentDataUrl = '';
+      document.getElementById('cameraPreviewStage').classList.add('hidden');
+      document.getElementById('cameraLiveStage').classList.remove('hidden');
+      await startCameraStream();
+    }
+
+    function downloadCapturedPreview() {
+      if (!capturedMomentDataUrl) return;
+      downloadMomentPhoto(capturedMomentDataUrl, cameraTargetPerson || 'moment');
+    }
+
+    function postCapturedMoment() {
+      if (!capturedMomentDataUrl || !cameraTargetPerson) return;
+      const now = Date.now();
+      const caption = document.getElementById('momentCaptionInput').value.trim();
+
+      if (!state.dailyUpdates) state.dailyUpdates = { adarsh: null, rakhi: null };
+      state.dailyUpdates[cameraTargetPerson] = {
+        photo: capturedMomentDataUrl,
+        caption: caption,
+        createdAt: now,
+        expiresAt: now + MOMENT_TTL_MS
+      };
+
+      saveState('moment_' + cameraTargetPerson);
+      renderDailyUpdates();
+      closeCameraModal();
+      launchConfetti();
+      const profile = MOMENT_PROFILES.find(p => p.key === cameraTargetPerson);
+      showToast('📸 ' + (profile ? profile.name : 'Moment') + ' posted! Deletes in 6h.');
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      document.getElementById('cameraOverlay').classList.add('hidden');
+    }
+
+    function openMomentViewer(personKey) {
+      purgeExpiredMoments(true);
+      const moment = state.dailyUpdates ? state.dailyUpdates[personKey] : null;
+      if (!moment || !moment.photo) {
+        renderDailyUpdates();
+        showToast('This moment has expired.');
+        return;
+      }
+
+      activeViewerPerson = personKey;
+      const profile = MOMENT_PROFILES.find(p => p.key === personKey);
+      const leftMs = Math.max(0, moment.expiresAt - Date.now());
+      const pct = Math.max(0, Math.min(100, (leftMs / MOMENT_TTL_MS) * 100));
+
+      document.getElementById('viewerProgressBar').style.width = pct.toFixed(2) + '%';
+      document.getElementById('viewerAvatarBadge').textContent = profile ? profile.initial : '•';
+      document.getElementById('viewerName').textContent = profile ? profile.name : personKey;
+      document.getElementById('viewerPostedAgo').textContent = formatTimeAgo(moment.createdAt);
+      document.getElementById('viewerCountdown').textContent = '⏳ ' + formatRemainingShort(leftMs);
+      document.getElementById('viewerPhotoImg').src = moment.photo;
+
+      const capWrap = document.getElementById('viewerCaptionWrap');
+      if (moment.caption) {
+        document.getElementById('viewerCaptionText').textContent = moment.caption;
+        capWrap.classList.remove('hidden');
+      } else {
+        capWrap.classList.add('hidden');
+      }
+
+      document.getElementById('viewerDownloadBtn').onclick = () => downloadActiveMoment(personKey);
+      document.getElementById('viewerNewShotBtn').onclick = () => {
+        closeMomentViewer();
+        openCameraModal(personKey);
+      };
+      document.getElementById('viewerDeleteBtn').onclick = () => deleteMomentNow(personKey);
+
+      document.getElementById('momentViewerOverlay').classList.remove('hidden');
+    }
+
+    function closeMomentViewer() {
+      activeViewerPerson = null;
+      document.getElementById('momentViewerOverlay').classList.add('hidden');
+    }
+
+    function deleteMomentNow(personKey) {
+      if (state.dailyUpdates) state.dailyUpdates[personKey] = null;
+      saveLocalMirror();
+      if (window.CloudSync) window.CloudSync.clearMomentDoc(personKey);
+      closeMomentViewer();
+      renderDailyUpdates();
+      showToast('🗑️ Moment permanently deleted.');
+    }
+
+    function downloadActiveMoment(personKey) {
+      purgeExpiredMoments(true);
+      const moment = state.dailyUpdates ? state.dailyUpdates[personKey] : null;
+      if (!moment || !moment.photo) {
+        renderDailyUpdates();
+        showToast('Moment already expired.');
+        return;
+      }
+      downloadMomentPhoto(moment.photo, personKey);
+    }
+
+    function downloadMomentPhoto(dataUrl, personKey) {
+      try {
+        const now = new Date();
+        const stamp = now.getFullYear() +
+          String(now.getMonth() + 1).padStart(2, '0') +
+          String(now.getDate()).padStart(2, '0') + '-' +
+          String(now.getHours()).padStart(2, '0') +
+          String(now.getMinutes()).padStart(2, '0');
+        const filename = (personKey || 'moment') + '-daily-update-' + stamp + '.jpg';
+
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('💾 Photo downloaded!');
+      } catch (err) {
+        console.warn('Download failed:', err);
+        showToast('Could not download photo on this browser.');
+      }
+    }
+
+    // =========================================
+    // 4. TIMELINE (DATE-ONLY)
+    // =========================================
+    function renderTimeline() {
+      const container = document.getElementById('timelineList');
+      if (!state.timeline.length) {
+        container.innerHTML = '<div class="scrap-card p-5 text-center text-xs text-inksoft">No milestones yet. Tap "+ Add Date" to begin your story!</div>';
+        return;
+      }
+      container.innerHTML = state.timeline.map((item, idx) => `
+        <div class="relative">
+          <div class="absolute -left-6 top-4 w-5 h-5 rounded-full bg-primary border-4 border-paperbg shadow-sm"></div>
+          <div class="scrap-card p-4 space-y-2.5">
+            <div class="washi-tape ${idx % 2 === 0 ? 'washi-a' : 'washi-b'} -top-2 right-5 ${idx % 2 === 0 ? 'rotate-2' : '-rotate-2'}" style="width: 58px; height: 14px;"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">${esc(item.emoji || '✨')}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-paperalt text-accent1 text-[11px] font-bold">${esc(item.date)}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="openTimelineSheet('${item.id}')" class="w-8 h-8 rounded-lg bg-paperbg text-accent1 text-xs flex items-center justify-center">✏️</button>
+                <button onclick="deleteTimelineItem('${item.id}')" class="w-8 h-8 rounded-lg bg-primarysoft text-primarydeep text-xs flex items-center justify-center">🗑️</button>
+              </div>
+            </div>
+            <h3 class="font-serif text-base font-bold text-ink">${esc(item.title)}</h3>
+            ${item.photo ? `<img src="${item.photo}" alt="${esc(item.title)}" class="w-full h-44 object-cover rounded-xl border border-accent2/35" />` : ''}
+            <p class="font-hand text-xl text-inksoft leading-snug">${esc(item.note)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openTimelineSheet(id) {
+      const item = id ? state.timeline.find(t => t.id === id) : null;
+      openSheet(item ? 'Edit Timeline Date' : 'Add Timeline Milestone', `
+        <form onsubmit="saveTimelineItem(event, '${id || ''}')" class="space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <input id="tlDate" type="text" value="${esc(item ? item.date : '')}" placeholder="Date (e.g., 2 Jan 2026)" class="col-span-2 px-3 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+            <input id="tlEmoji" type="text" value="${esc(item ? item.emoji : '✨')}" placeholder="Emoji" class="px-2 py-2.5 rounded-xl bg-paperbg border border-accent2/45 text-center" required />
+          </div>
+          <input id="tlTitle" type="text" value="${esc(item ? item.title : '')}" placeholder="Milestone Title" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          <textarea id="tlNote" rows="3" placeholder="Write your memory..." class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required>${esc(item ? item.note : '')}</textarea>
+          <div>
+            <label class="block text-xs font-bold text-accent1 mb-1">Optional Photo</label>
+            <input id="tlPhoto" type="file" accept="image/*" class="w-full text-xs" />
+          </div>
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl bg-primary text-white text-sm font-bold">${item ? 'Save Changes ✨' : 'Add to Timeline 📖'}</button>
+        </form>
+      `);
+    }
+
+    async function saveTimelineItem(e, id) {
+      e.preventDefault();
+      const file = document.getElementById('tlPhoto').files[0];
+      let photoData = null;
+      if (file) photoData = await compressImage(file, 800);
+
+      const entry = {
+        date: document.getElementById('tlDate').value.trim(),
+        emoji: document.getElementById('tlEmoji').value.trim() || '✨',
+        title: document.getElementById('tlTitle').value.trim(),
+        note: document.getElementById('tlNote').value.trim()
+      };
+
+      if (id) {
+        const idx = state.timeline.findIndex(t => t.id === id);
+        if (idx > -1) {
+          state.timeline[idx] = { ...state.timeline[idx], ...entry, photo: photoData !== null ? photoData : state.timeline[idx].photo };
+        }
+      } else {
+        state.timeline.push({ id: 'tl' + Date.now(), ...entry, photo: photoData || '' });
+      }
+      saveState('timeline');
+      renderTimeline();
+      closeSheet();
+      showToast('📖 Timeline saved!');
+    }
+
+    function deleteTimelineItem(id) {
+      state.timeline = state.timeline.filter(t => t.id !== id);
+      saveState('timeline');
+      renderTimeline();
+      showToast('Milestone removed.');
+    }
+
+    // =========================================
+    // 5. POLAROID MEMORY WALL
+    // =========================================
+    function renderPolaroids() {
+      const grid = document.getElementById('polaroidGrid');
+      if (!state.polaroids.length) {
+        grid.innerHTML = '<div class="col-span-2 scrap-card p-5 text-center text-xs text-inksoft">No Polaroids yet. Tap "+ Add Photo" to pin your snapshots!</div>';
+        return;
+      }
+      grid.innerHTML = state.polaroids.map((p, idx) => `
+        <div class="flip-card cursor-pointer ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'}" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <!-- Front -->
+            <div class="flip-face bg-paper p-2 pb-3 shadow-md border border-accent2/45 flex flex-col">
+              <div class="washi-tape ${idx % 2 === 0 ? 'washi-b' : 'washi-a'} -top-2.5 left-1/2 -translate-x-1/2" style="width: 52px; height: 14px;"></div>
+              <div class="flex-1 rounded-lg overflow-hidden bg-gradient-to-br from-paperalt to-primarysoft flex items-center justify-center">
+                ${p.photo
+                  ? `<img src="${p.photo}" alt="${esc(p.caption)}" class="w-full h-full object-cover" />`
+                  : `<span class="text-4xl">${esc(p.emoji || '📸')}</span>`
+                }
+              </div>
+              <p class="font-hand text-lg font-bold text-ink text-center mt-2 truncate leading-tight">${esc(p.caption)}</p>
+              <span class="text-[10px] text-center font-bold text-inksoft/75">Tap to flip ↻</span>
+            </div>
+            <!-- Back -->
+            <div class="flip-face flip-back lined-paper p-3 shadow-md border border-primary/35 flex flex-col justify-between">
+              <div>
+                <div class="text-[10px] font-bold text-primary uppercase">${esc(p.date || 'Sweet Memory')}</div>
+                <p class="font-hand text-lg text-ink leading-snug mt-1">${esc(p.note)}</p>
+              </div>
+              <div class="flex gap-1.5 pt-2" onclick="event.stopPropagation()">
+                <button onclick="openPolaroidSheet('${p.id}')" class="flex-1 py-1.5 rounded-lg bg-paperalt text-accent1 text-[11px] font-bold">✏️ Edit</button>
+                <button onclick="deletePolaroid('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-primarysoft text-primarydeep text-[11px] font-bold">🗑️</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPolaroidSheet(id) {
+      const p = id ? state.polaroids.find(x => x.id === id) : null;
+      openSheet(p ? 'Edit Polaroid' : 'Add Polaroid Memory', `
+        <form onsubmit="savePolaroid(event, '${id || ''}')" class="space-y-3">
+          <input id="polCaption" type="text" value="${esc(p ? p.caption : '')}" placeholder="Front Caption" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          <div class="grid grid-cols-3 gap-2">
+            <input id="polDate" type="text" value="${esc(p ? p.date : '')}" placeholder="Date" class="col-span-2 px-3 py-2.5 rounded-xl bg-paperbg border border-accent2/45" />
+            <input id="polEmoji" type="text" value="${esc(p ? p.emoji : '📸')}" placeholder="Emoji" class="px-2 py-2.5 rounded-xl bg-paperbg border border-accent2/45 text-center" />
+          </div>
+          <textarea id="polNote" rows="3" placeholder="Hidden note written on the back..." class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required>${esc(p ? p.note : '')}</textarea>
+          <div>
+            <label class="block text-xs font-bold text-accent1 mb-1">Upload Photo</label>
+            <input id="polPhoto" type="file" accept="image/*" class="w-full text-xs" />
+          </div>
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl bg-primary text-white text-sm font-bold">${p ? 'Save Polaroid ✨' : 'Pin Polaroid 📸'}</button>
+        </form>
+      `);
+    }
+
+    async function savePolaroid(e, id) {
+      e.preventDefault();
+      const file = document.getElementById('polPhoto').files[0];
+      let photoData = null;
+      if (file) photoData = await compressImage(file, 750);
+
+      const entry = {
+        caption: document.getElementById('polCaption').value.trim(),
+        date: document.getElementById('polDate').value.trim(),
+        emoji: document.getElementById('polEmoji').value.trim() || '📸',
+        note: document.getElementById('polNote').value.trim()
+      };
+
+      if (id) {
+        const idx = state.polaroids.findIndex(x => x.id === id);
+        if (idx > -1) {
+          state.polaroids[idx] = { ...state.polaroids[idx], ...entry, photo: photoData !== null ? photoData : state.polaroids[idx].photo };
+        }
+      } else {
+        state.polaroids.push({ id: 'pol' + Date.now(), ...entry, photo: photoData || '' });
+      }
+      saveState('polaroids');
+      renderPolaroids();
+      closeSheet();
+      showToast('📸 Polaroid pinned!');
+    }
+
+    function deletePolaroid(id) {
+      state.polaroids = state.polaroids.filter(x => x.id !== id);
+      saveState('polaroids');
+      renderPolaroids();
+      showToast('Polaroid removed.');
+    }
+
+    // =========================================
+    // 6. INTERACTIVE GOOGLE MAPS MEMORY PINBOARD
+    // =========================================
+    let leafletMap = null;
+    let mapTileLayer = null;
+    let mapMarkerLayer = null;
+    let isSatellite = false;
+    let dropPinMode = false;
+    let lastSearchResult = null;
+    let searchTempMarker = null;
+
+    function createTileLayer(satellite, fallback) {
+      if (fallback) {
+        return L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap &copy; CARTO'
+        });
+      }
+      const url = satellite
+        ? 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}'
+        : 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}';
+      const layer = L.tileLayer(url, { maxZoom: 20, attribution: 'Map data &copy; Google' });
+      let errCount = 0;
+      layer.on('tileerror', () => {
+        errCount++;
+        if (errCount === 3 && leafletMap) {
+          leafletMap.removeLayer(layer);
+          mapTileLayer = createTileLayer(false, true).addTo(leafletMap);
+        }
+      });
+      return layer;
+    }
+
+    function ensureMapReady() {
+      if (typeof L === 'undefined') {
+        showToast('Map library loading...');
+        return;
+      }
+      if (!leafletMap) {
+        leafletMap = L.map('memoryMap', { zoomControl: false }).setView([25.95, 83.18], 7);
+        L.control.zoom({ position: 'bottomright' }).addTo(leafletMap);
+        mapTileLayer = createTileLayer(false, false).addTo(leafletMap);
+        mapMarkerLayer = L.layerGroup().addTo(leafletMap);
+
+        leafletMap.on('click', async (e) => {
+          if (!dropPinMode) return;
+          const lat = e.latlng.lat;
+          const lng = e.latlng.lng;
+          toggleDropPinMode(false);
+          let placeName = '';
+          try {
+            const res = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng);
+            const data = await res.json();
+            if (data && data.address) {
+              placeName = data.address.city || data.address.town || data.address.village || data.address.state || '';
+            }
+          } catch (err) {
+            // Reverse geocode optional
+          }
+          openPinSheet(null, { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)), location: placeName });
+        });
+      }
+      leafletMap.invalidateSize();
+      renderMapPins();
+    }
+
+    function toggleMapLayer() {
+      if (!leafletMap) return;
+      isSatellite = !isSatellite;
+      if (mapTileLayer) leafletMap.removeLayer(mapTileLayer);
+      mapTileLayer = createTileLayer(isSatellite, false).addTo(leafletMap);
+      document.getElementById('mapLayerBtn').textContent = isSatellite ? '🗺️ Map' : '🛰️ Satellite';
+    }
+
+    function toggleDropPinMode(force) {
+      dropPinMode = (force !== undefined && force !== null) ? force : !dropPinMode;
+      const banner = document.getElementById('dropPinBanner');
+      const btn = document.getElementById('dropPinBtn');
+      banner.classList.toggle('hidden', !dropPinMode);
+      btn.className = 'px-2.5 py-1.5 rounded-xl backdrop-blur border text-[11px] font-bold shadow-md active:scale-95 transition ' +
+        (dropPinMode ? 'bg-primary text-white border-primary' : 'bg-paper/95 text-primary border-accent2/45');
+    }
+
+    function fitAllMapPins() {
+      if (!leafletMap || !state.mapPins.length) return;
+      const bounds = L.latLngBounds(state.mapPins.map(p => [p.lat, p.lng]));
+      leafletMap.fitBounds(bounds, { padding: [45, 45], maxZoom: 14 });
+    }
+
+    async function searchMapPlace(e) {
+      e.preventDefault();
+      const q = document.getElementById('mapSearchInput').value.trim();
+      if (!q) return;
+      ensureMapReady();
+
+      let lat = null;
+      let lng = null;
+      let name = q;
+      const urlMatch = q.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+      const coordMatch = q.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+
+      if (urlMatch) {
+        lat = parseFloat(urlMatch[1]);
+        lng = parseFloat(urlMatch[2]);
+        name = 'Google Maps Spot';
+      } else if (coordMatch) {
+        lat = parseFloat(coordMatch[1]);
+        lng = parseFloat(coordMatch[2]);
+        name = 'Pinned Coordinates';
+      } else {
+        const btn = document.getElementById('mapSearchBtn');
+        btn.textContent = '...';
+        try {
+          const res = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q));
+          const results = await res.json();
+          if (results && results.length) {
+            lat = parseFloat(results[0].lat);
+            lng = parseFloat(results[0].lon);
+            name = results[0].display_name.split(',').slice(0, 2).join(', ');
+          }
+        } catch (err) {
+          console.warn(err);
+        }
+        btn.textContent = '🔍';
+      }
+
+      if (lat === null || lng === null) {
+        showToast('Place not found. Try another name or Drop Pin!');
+        return;
+      }
+
+      lastSearchResult = { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)), name: name };
+      leafletMap.flyTo([lat, lng], 15, { duration: 1.0 });
+      if (searchTempMarker) leafletMap.removeLayer(searchTempMarker);
+      searchTempMarker = L.circleMarker([lat, lng], {
+        radius: 9,
+        color: '#D81B60',
+        fillColor: '#FCE4EC',
+        fillOpacity: 0.9,
+        weight: 3
+      }).addTo(leafletMap);
+
+      document.getElementById('mapSearchResultName').textContent = name;
+      document.getElementById('mapSearchResultCoords').textContent = lastSearchResult.lat + ', ' + lastSearchResult.lng;
+      document.getElementById('mapSearchBanner').classList.remove('hidden');
+    }
+
+    function pinLastSearchResult() {
+      if (!lastSearchResult) return;
+      document.getElementById('mapSearchBanner').classList.add('hidden');
+      if (searchTempMarker && leafletMap) {
+        leafletMap.removeLayer(searchTempMarker);
+        searchTempMarker = null;
+      }
+      openPinSheet(null, {
+        lat: lastSearchResult.lat,
+        lng: lastSearchResult.lng,
+        title: lastSearchResult.name,
+        location: lastSearchResult.name
+      });
+    }
+
+    function renderMapPins() {
+      document.getElementById('mapPinsCount').textContent = state.mapPins.length;
+
+      if (leafletMap && mapMarkerLayer) {
+        mapMarkerLayer.clearLayers();
+        state.mapPins.forEach(pin => {
+          const hasPhoto = pin.photos && pin.photos.length > 0;
+          const innerHtml = hasPhoto
+            ? '<img src="' + pin.photos[0].dataUrl + '" class="w-full h-full object-cover" />'
+            : '<span>' + esc(pin.icon || '📍') + '</span>';
+          const badgeHtml = hasPhoto ? '<div class="scrap-map-pin-badge">' + pin.photos.length + '</div>' : '';
+
+          const icon = L.divIcon({
+            className: '',
+            html: '<div class="scrap-map-pin"><div class="scrap-map-pin-inner">' + innerHtml + '</div>' + badgeHtml + '</div>',
+            iconSize: [44, 44],
+            iconAnchor: [22, 44]
+          });
+
+          const marker = L.marker([pin.lat, pin.lng], { icon: icon }).addTo(mapMarkerLayer);
+          marker.on('click', () => openPinDetailSheet(pin.id));
+        });
+      }
+
+      const list = document.getElementById('mapPinsList');
+      if (!state.mapPins.length) {
+        list.innerHTML = '<div class="scrap-card p-4 text-center text-xs text-inksoft">No places pinned yet. Tap "📍 Drop Pin" or "+ Add Spot"!</div>';
+        return;
+      }
+
+      list.innerHTML = state.mapPins.map(pin => {
+        const count = (pin.photos || []).length;
+        const thumb = count
+          ? '<img src="' + pin.photos[0].dataUrl + '" class="w-full h-full object-cover" />'
+          : '<span class="text-2xl">' + esc(pin.icon || '📍') + '</span>';
+        return `
+          <div onclick="focusAndOpenPin('${pin.id}')" class="scrap-card p-3 flex items-center gap-3 cursor-pointer active:scale-[0.98] transition">
+            <div class="w-14 h-14 rounded-xl overflow-hidden bg-primarysoft border border-accent2/40 flex items-center justify-center shrink-0">
+              ${thumb}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-serif font-bold text-sm text-ink truncate">${esc(pin.title)}</h4>
+                <span class="px-2 py-0.5 rounded-full bg-paperalt text-accent1 text-[10px] font-bold shrink-0">📷 ${count}</span>
+              </div>
+              <div class="text-[11px] font-bold text-primary truncate">${esc(pin.location)}${pin.date ? ' • ' + esc(pin.date) : ''}</div>
+              <p class="font-hand text-lg text-inksoft truncate leading-tight">${esc(pin.note)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function focusAndOpenPin(id) {
+      const pin = state.mapPins.find(p => p.id === id);
+      if (!pin) return;
+      if (leafletMap) leafletMap.flyTo([pin.lat, pin.lng], 14, { duration: 0.7 });
+      openPinDetailSheet(id);
+    }
+
+    function openPinDetailSheet(id) {
+      const pin = state.mapPins.find(p => p.id === id);
+      if (!pin) return;
+      const photos = pin.photos || [];
+      const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + pin.lat + ',' + pin.lng;
+      const gmapsEmbed = 'https://maps.google.com/maps?q=' + pin.lat + ',' + pin.lng + '&z=16&output=embed';
+
+      openSheet(pin.title, `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-2xl">${esc(pin.icon || '📍')}</span>
+            <span class="px-3 py-0.5 rounded-full bg-paperalt text-accent1 text-xs font-bold">${esc(pin.location || 'Our Spot')}</span>
+            ${pin.date ? `<span class="px-3 py-0.5 rounded-full bg-primarysoft text-primary text-xs font-bold">${esc(pin.date)}</span>` : ''}
+          </div>
+
+          <div class="lined-paper p-3.5 rounded-xl border border-accent2/40">
+            <p class="font-hand text-2xl text-ink leading-snug">${esc(pin.note)}</p>
+          </div>
+
+          <!-- Multi-Photo Memories Gallery -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif font-bold text-sm text-ink">Photo Memories (${photos.length})</h4>
+              <label class="touch-btn px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-bold flex items-center gap-1 cursor-pointer shadow-sm active:scale-95 transition">
+                <span>+ Add Photos</span>
+                <input type="file" accept="image/*" multiple onchange="addPhotosToPin(event, '${pin.id}')" class="hidden" />
+              </label>
+            </div>
+
+            ${photos.length ? `
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                ${photos.map((ph, idx) => `
+                  <div class="bg-paper p-1.5 pb-2 rounded-lg shadow border border-accent2/40 relative">
+                    <div class="washi-tape ${idx % 2 === 0 ? 'washi-a' : 'washi-b'} -top-2 left-1/2 -translate-x-1/2" style="width:52px; height:14px;"></div>
+                    <img src="${ph.dataUrl}" onclick="openPhotoLightbox('${pin.id}', '${ph.id}')" class="w-full h-28 object-cover rounded-sm cursor-pointer" alt="Spot photo" />
+                    <input type="text" value="${esc(ph.caption || '')}" placeholder="Add caption..."
+                      onchange="updatePinPhotoCaption('${pin.id}', '${ph.id}', this.value)"
+                      class="w-full mt-1.5 px-1.5 py-1 text-center font-hand text-base text-ink bg-paperbg/70 rounded border border-transparent focus:border-primary focus:outline-none" />
+                    <button onclick="deletePinPhoto('${pin.id}', '${ph.id}')" class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-ink/75 text-white text-[10px] flex items-center justify-center">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl bg-paperbg border border-dashed border-accent2/50 text-center text-xs text-inksoft">
+                No photos attached to this spot yet. Tap <strong>+ Add Photos</strong> to upload memories from your gallery!
+              </div>
+            `}
+          </div>
+
+          <!-- Google Maps Direct Actions -->
+          <div class="space-y-2 pt-1">
+            <div class="grid grid-cols-2 gap-2">
+              <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer"
+                class="touch-btn rounded-xl bg-accent1 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+                🗺️ Open Google Maps
+              </a>
+              <button onclick="document.getElementById('gmapsEmbedWrap').classList.toggle('hidden')"
+                class="touch-btn rounded-xl bg-paperalt border border-accent2/45 text-accent1 text-xs font-bold">
+                📍 Map Preview
+              </button>
+            </div>
+            <div id="gmapsEmbedWrap" class="hidden rounded-xl overflow-hidden border border-accent2/45 h-48">
+              <iframe src="${gmapsEmbed}" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-2 border-t border-dashed border-accent2/40">
+            <button onclick="openPinSheet('${pin.id}')" class="touch-btn flex-1 rounded-xl bg-paperalt border border-accent2/45 text-xs font-bold text-accent1">✏️ Edit Spot</button>
+            <button onclick="deleteMapPin('${pin.id}')" class="touch-btn px-4 rounded-xl bg-primarysoft text-xs font-bold text-primarydeep">🗑️ Delete</button>
+          </div>
+        </div>
+      `);
+    }
+
+    async function addPhotosToPin(e, pinId) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const pin = state.mapPins.find(p => p.id === pinId);
+      if (!pin) return;
+      if (!Array.isArray(pin.photos)) pin.photos = [];
+      showToast('Adding ' + files.length + ' photo(s)...');
+      for (const file of files) {
+        const dataUrl = await compressImage(file, 700);
+        pin.photos.push({ id: 'ph' + Date.now() + Math.random().toString(36).slice(2, 6), dataUrl: dataUrl, caption: '' });
+      }
+      saveState('mapPins');
+      renderMapPins();
+      openPinDetailSheet(pinId);
+      showToast('📷 Photos added to spot!');
+    }
+
+    function updatePinPhotoCaption(pinId, photoId, val) {
+      const pin = state.mapPins.find(p => p.id === pinId);
+      if (!pin || !pin.photos) return;
+      const ph = pin.photos.find(x => x.id === photoId);
+      if (!ph) return;
+      ph.caption = val.trim();
+      saveState('mapPins');
+    }
+
+    function deletePinPhoto(pinId, photoId) {
+      const pin = state.mapPins.find(p => p.id === pinId);
+      if (!pin) return;
+      pin.photos = (pin.photos || []).filter(x => x.id !== photoId);
+      saveState('mapPins');
+      renderMapPins();
+      openPinDetailSheet(pinId);
+      showToast('Photo removed.');
+    }
+
+    function openPhotoLightbox(pinId, photoId) {
+      const pin = state.mapPins.find(p => p.id === pinId);
+      if (!pin || !pin.photos) return;
+      const ph = pin.photos.find(x => x.id === photoId);
+      if (!ph) return;
+      document.getElementById('lightboxImg').src = ph.dataUrl;
+      document.getElementById('lightboxCaption').textContent = ph.caption || pin.title;
+      document.getElementById('photoLightbox').classList.remove('hidden');
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photoLightbox').classList.add('hidden');
+    }
+
+    function openPinSheet(id, prefill) {
+      const pin = id ? state.mapPins.find(p => p.id === id) : null;
+      const lat = pin ? pin.lat : (prefill && prefill.lat !== undefined ? prefill.lat : 25.2892);
+      const lng = pin ? pin.lng : (prefill && prefill.lng !== undefined ? prefill.lng : 83.0067);
+      const title = pin ? pin.title : (prefill && prefill.title ? prefill.title : '');
+      const location = pin ? pin.location : (prefill && prefill.location ? prefill.location : '');
+      const date = pin ? pin.date : '';
+      const icon = pin ? pin.icon : '📍';
+      const note = pin ? pin.note : '';
+
+      openSheet(pin ? 'Edit Memory Spot' : 'Pin a Memory Spot', `
+        <form onsubmit="saveMapPin(event, '${id || ''}')" class="space-y-3">
+          <input id="pinTitle" type="text" value="${esc(title)}" placeholder="Spot Name (e.g., Sunset Cafe)" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="pinLocation" type="text" value="${esc(location)}" placeholder="City / Area" class="px-3 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+            <input id="pinDate" type="text" value="${esc(date)}" placeholder="Date (e.g., 18 Apr 2026)" class="px-3 py-2.5 rounded-xl bg-paperbg border border-accent2/45" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="pinIcon" type="text" value="${esc(icon)}" placeholder="Emoji" class="px-2 py-2 rounded-xl bg-paperbg border border-accent2/45 text-center" required />
+            <input id="pinLat" type="number" step="any" value="${lat}" placeholder="Latitude" class="px-2.5 py-2 rounded-xl bg-paperbg border border-accent2/45 text-xs" required />
+            <input id="pinLng" type="number" step="any" value="${lng}" placeholder="Longitude" class="px-2.5 py-2 rounded-xl bg-paperbg border border-accent2/45 text-xs" required />
+          </div>
+          <textarea id="pinNote" rows="3" placeholder="Write your memory from this spot..." class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required>${esc(note)}</textarea>
+          <div>
+            <label class="block text-xs font-bold text-accent1 mb-1">Attach Photos (select one or multiple)</label>
+            <input id="pinPhotos" type="file" accept="image/*" multiple class="w-full text-xs" />
+          </div>
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl bg-primary text-white text-sm font-bold">${pin ? 'Save Spot ✨' : 'Pin on Map 📍'}</button>
+        </form>
+      `);
+    }
+
+    async function saveMapPin(e, id) {
+      e.preventDefault();
+      const files = Array.from(document.getElementById('pinPhotos').files || []);
+      const newPhotos = [];
+      for (const file of files) {
+        const dataUrl = await compressImage(file, 700);
+        newPhotos.push({ id: 'ph' + Date.now() + Math.random().toString(36).slice(2, 6), dataUrl: dataUrl, caption: '' });
+      }
+      const data = {
+        lat: parseFloat(document.getElementById('pinLat').value),
+        lng: parseFloat(document.getElementById('pinLng').value),
+        title: document.getElementById('pinTitle').value.trim(),
+        location: document.getElementById('pinLocation').value.trim(),
+        date: document.getElementById('pinDate').value.trim(),
+        icon: document.getElementById('pinIcon').value.trim() || '📍',
+        note: document.getElementById('pinNote').value.trim()
+      };
+      if (id) {
+        const idx = state.mapPins.findIndex(p => p.id === id);
+        if (idx > -1) {
+          const existing = state.mapPins[idx].photos || [];
+          state.mapPins[idx] = { ...state.mapPins[idx], ...data, photos: [...existing, ...newPhotos] };
+        }
+      } else {
+        state.mapPins.push({ id: 'pin' + Date.now(), ...data, photos: newPhotos });
+      }
+      saveState('mapPins');
+      renderMapPins();
+      if (leafletMap) leafletMap.flyTo([data.lat, data.lng], 13, { duration: 0.8 });
+      closeSheet();
+      showToast('📍 Memory spot saved!');
+    }
+
+    function deleteMapPin(id) {
+      state.mapPins = state.mapPins.filter(p => p.id !== id);
+      saveState('mapPins');
+      renderMapPins();
+      closeSheet();
+      showToast('Spot removed.');
+    }
+
+    // =========================================
+    // 7. DIGITAL SCRATCH-OFF COUPONS
+    // =========================================
+    function renderCoupons() {
+      const grid = document.getElementById('couponGrid');
+      if (!state.coupons.length) {
+        grid.innerHTML = '<div class="scrap-card p-5 text-center text-xs text-inksoft">No coupons yet. Tap "+ Add" to create a sweet date voucher!</div>';
+        return;
+      }
+      grid.innerHTML = state.coupons.map(c => `
+        <div class="scrap-card p-3.5 space-y-2.5 overflow-hidden">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-accent1">Love Voucher</span>
+            <div class="flex items-center gap-1">
+              <button onclick="openCouponSheet('${c.id}')" class="w-7 h-7 rounded-lg bg-paperbg text-accent1 text-xs flex items-center justify-center">✏️</button>
+              <button onclick="deleteCoupon('${c.id}')" class="w-7 h-7 rounded-lg bg-primarysoft text-primarydeep text-xs flex items-center justify-center">🗑️</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden border-2 border-dashed border-primary/40 bg-gradient-to-br from-primarysoft via-paper to-paperalt min-h-[118px] flex items-center p-3.5 gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-paper shadow-sm border border-accent2/35 flex items-center justify-center text-2xl shrink-0">
+              ${esc(c.icon || '🎟️')}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif font-bold text-base text-ink leading-tight">${esc(c.title)}</h4>
+              <p class="font-hand text-lg text-inksoft leading-snug mt-0.5">${esc(c.desc)}</p>
+            </div>
+
+            ${c.redeemed ? `
+              <div class="absolute inset-0 bg-paper/70 flex items-center justify-center">
+                <span class="px-4 py-1.5 rounded-xl border-2 border-primary text-primary font-serif font-bold text-base -rotate-6 bg-paper shadow">
+                  REDEEMED ❤️
+                </span>
+              </div>
+            ` : `
+              <canvas class="scratch-canvas absolute inset-0 w-full h-full" data-coupon-id="${c.id}"></canvas>
+            `}
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="toggleCouponRedeem('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${c.redeemed ? 'bg-paperalt text-accent1' : 'bg-primary text-white'} active:scale-95 transition">
+              ${c.redeemed ? '↺ Un-redeem' : '✓ Mark Redeemed'}
+            </button>
+            ${!c.redeemed ? `<button onclick="clearCouponFoil('${c.id}')" class="text-[11px] font-bold text-inksoft underline">Quick Reveal</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      if (activeTab === 'play' && activeSubTabs.play === 'coupons') {
+        setTimeout(initScratchCanvases, 30);
+      }
+    }
+
+    function initScratchCanvases() {
+      document.querySelectorAll('.scratch-canvas').forEach(canvas => {
+        if (canvas.dataset.ready === '1') return;
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        canvas.dataset.ready = '1';
+
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#D81B60');
+        grad.addColorStop(0.5, '#7B1FA2');
+        grad.addColorStop(1, '#1E40AF');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        for (let i = 0; i < 24; i++) {
+          ctx.beginPath();
+          ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 14px Quicksand, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✨ Scratch to Reveal ✨', canvas.width / 2, canvas.height / 2 + 5);
+
+        let scratching = false;
+        function scratchAt(clientX, clientY) {
+          const r = canvas.getBoundingClientRect();
+          const x = clientX - r.left;
+          const y = clientY - r.top;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+          scratching = true;
+          canvas.setPointerCapture(e.pointerId);
+          scratchAt(e.clientX, e.clientY);
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!scratching) return;
+          scratchAt(e.clientX, e.clientY);
+        });
+        canvas.addEventListener('pointerup', () => { scratching = false; });
+        canvas.addEventListener('pointercancel', () => { scratching = false; });
+      });
+    }
+
+    function clearCouponFoil(id) {
+      const canvas = document.querySelector('.scratch-canvas[data-coupon-id="' + id + '"]');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.pointerEvents = 'none';
+      }
+    }
+
+    function toggleCouponRedeem(id) {
+      const c = state.coupons.find(x => x.id === id);
+      if (!c) return;
+      c.redeemed = !c.redeemed;
+      saveState('core');
+      renderCoupons();
+      if (c.redeemed) {
+        launchConfetti();
+        showToast('🎟️ Voucher redeemed! Enjoy!');
+      }
+    }
+
+    function openCouponSheet(id) {
+      const c = id ? state.coupons.find(x => x.id === id) : null;
+      openSheet(c ? 'Edit Coupon' : 'Add Date Coupon', `
+        <form onsubmit="saveCoupon(event, '${id || ''}')" class="space-y-3">
+          <div class="grid grid-cols-4 gap-2">
+            <input id="cpIcon" type="text" value="${esc(c ? c.icon : '🎟️')}" placeholder="Emoji" class="px-2 py-2.5 rounded-xl bg-paperbg border border-accent2/45 text-center" required />
+            <input id="cpTitle" type="text" value="${esc(c ? c.title : '')}" placeholder="Coupon Title" class="col-span-3 px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          </div>
+          <textarea id="cpDesc" rows="3" placeholder="What does this voucher unlock?" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required>${esc(c ? c.desc : '')}</textarea>
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl bg-primary text-white text-sm font-bold">${c ? 'Save Coupon ✨' : 'Create Coupon 🎟️'}</button>
+        </form>
+      `);
+    }
+
+    function saveCoupon(e, id) {
+      e.preventDefault();
+      const entry = {
+        icon: document.getElementById('cpIcon').value.trim() || '🎟️',
+        title: document.getElementById('cpTitle').value.trim(),
+        desc: document.getElementById('cpDesc').value.trim()
+      };
+      if (id) {
+        const idx = state.coupons.findIndex(x => x.id === id);
+        if (idx > -1) state.coupons[idx] = { ...state.coupons[idx], ...entry };
+      } else {
+        state.coupons.push({ id: 'cp' + Date.now(), ...entry, redeemed: false });
+      }
+      saveState('core');
+      renderCoupons();
+      closeSheet();
+      showToast('🎟️ Coupon saved!');
+    }
+
+    function deleteCoupon(id) {
+      state.coupons = state.coupons.filter(x => x.id !== id);
+      saveState('core');
+      renderCoupons();
+      showToast('Coupon removed.');
+    }
+
+    // =========================================
+    // 8. "HOW WELL DO YOU KNOW US?" QUIZ
+    // =========================================
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      if (!state.quiz.length) {
+        container.innerHTML = '<div class="text-center text-xs text-inksoft py-4">No questions yet. Tap "✏️ Customize" to add your own!</div>';
+        return;
+      }
+
+      if (quizIndex >= state.quiz.length) {
+        const pct = Math.round((quizScore / state.quiz.length) * 100);
+        container.innerHTML = `
+          <div class="text-center space-y-3 py-2">
+            <div class="text-5xl">${pct >= 80 ? '🏆' : '🥰'}</div>
+            <h3 class="font-serif text-2xl font-bold text-ink">Score: ${quizScore} / ${state.quiz.length}</h3>
+            <p class="font-hand text-2xl text-inksoft">
+              ${pct === 100 ? 'Perfect score! You know our story by heart!' : 'Every answer with you is a winning memory!'}
+            </p>
+            <div class="flex flex-col gap-2 pt-2">
+              <button onclick="restartQuiz()" class="touch-btn w-full rounded-xl bg-primary text-white text-xs font-bold shadow-sm">
+                ↺ Play Again
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = state.quiz[quizIndex];
+      container.innerHTML = `
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="px-2.5 py-0.5 rounded-full bg-paperalt text-accent1">Question ${quizIndex + 1} of ${state.quiz.length}</span>
+            <span class="text-primary">Score: ${quizScore}</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-ink leading-snug">${esc(q.question)}</h3>
+          <div class="space-y-2">
+            ${q.options.map((opt, idx) => `
+              <button id="quizOpt-${idx}" onclick="answerQuiz(${idx})"
+                class="touch-btn w-full text-left px-4 py-2.5 rounded-xl bg-paperbg border border-accent2/45 text-sm font-bold text-ink active:scale-[0.98] transition">
+                ${esc(opt)}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quizFeedback" class="hidden p-3.5 rounded-xl border text-center space-y-2"></div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(idx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = state.quiz[quizIndex];
+      const isRight = idx === q.answerIndex;
+      if (isRight) {
+        quizScore++;
+        launchConfetti();
+      }
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById('quizOpt-' + i);
+        if (!btn) return;
+        btn.disabled = true;
+        if (i === q.answerIndex) {
+          btn.className = 'touch-btn w-full text-left px-4 py-2.5 rounded-xl bg-accent1 text-white border border-accent1 text-sm font-bold';
+        } else if (i === idx && !isRight) {
+          btn.className = 'touch-btn w-full text-left px-4 py-2.5 rounded-xl bg-primarysoft text-primarydeep border border-primary text-sm font-bold';
+        }
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      fb.className = 'p-3.5 rounded-xl border text-center space-y-2 ' +
+        (isRight ? 'bg-paperalt border-accent2/50 text-ink' : 'bg-primarysoft border-primary/40 text-ink');
+      fb.innerHTML = `
+        <p class="font-hand text-xl font-bold">${esc(isRight ? q.rightMsg : q.wrongMsg)}</p>
+        <button onclick="nextQuizQuestion()" class="touch-btn px-5 py-2 rounded-xl bg-primary text-white text-xs font-bold">
+          ${quizIndex + 1 < state.quiz.length ? 'Next Question →' : 'See Results ✨'}
+        </button>
+      `;
+      fb.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      quizIndex++;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    function restartQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    function openQuizManagerSheet() {
+      openSheet('Customize Quiz Questions', `
+        <div class="space-y-3">
+          <button onclick="openQuizEditSheet()" class="touch-btn w-full rounded-xl bg-primary text-white text-xs font-bold">+ Add New Question</button>
+          <div class="space-y-2.5">
+            ${state.quiz.map((q, i) => `
+              <div class="p-3 rounded-xl bg-paperbg border border-accent2/40 flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold text-primary">Q${i + 1}</div>
+                  <div class="text-xs font-bold text-ink">${esc(q.question)}</div>
+                  <div class="text-[11px] text-accent1 font-semibold mt-0.5">Answer: ${esc(q.options[q.answerIndex] || '')}</div>
+                </div>
+                <div class="flex gap-1 shrink-0">
+                  <button onclick="openQuizEditSheet('${q.id}')" class="w-8 h-8 rounded-lg bg-paper text-accent1 text-xs">✏️</button>
+                  <button onclick="deleteQuizQuestion('${q.id}')" class="w-8 h-8 rounded-lg bg-primarysoft text-primarydeep text-xs">🗑️</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function openQuizEditSheet(id) {
+      const q = id ? state.quiz.find(x => x.id === id) : null;
+      const opts = q ? q.options : ['', '', '', ''];
+      openSheet(q ? 'Edit Quiz Question' : 'Add Quiz Question', `
+        <form onsubmit="saveQuizQuestion(event, '${id || ''}')" class="space-y-2.5">
+          <input id="qzQ" type="text" value="${esc(q ? q.question : '')}" placeholder="Question text" class="w-full px-3 py-2 rounded-xl bg-paperbg border border-accent2/45" required />
+          <input id="qzO0" type="text" value="${esc(opts[0] || '')}" placeholder="Option 1" class="w-full px-3 py-2 rounded-xl bg-paperbg border border-accent2/45" required />
+          <input id="qzO1" type="text" value="${esc(opts[1] || '')}" placeholder="Option 2" class="w-full px-3 py-2 rounded-xl bg-paperbg border border-accent2/45" required />
+          <input id="qzO2" type="text" value="${esc(opts[2] || '')}" placeholder="Option 3" class="w-full px-3 py-2 rounded-xl bg-paperbg border border-accent2/45" required />
+          <input id="qzO3" type="text" value="${esc(opts[3] || '')}" placeholder="Option 4" class="w-full px-3 py-2 rounded-xl bg-paperbg border border-accent2/45" required />
+          <div>
+            <label class="block text-xs font-bold text-accent1 mb-1">Correct Option</label>
+            <select id="qzAns" class="w-full px-3 py-2 rounded-xl bg-paperbg border border-accent2/45">
+              <option value="0" ${q && q.answerIndex === 0 ? 'selected' : ''}>Option 1</option>
+              <option value="1" ${q && q.answerIndex === 1 ? 'selected' : ''}>Option 2</option>
+              <option value="2" ${q && q.answerIndex === 2 ? 'selected' : ''}>Option 3</option>
+              <option value="3" ${q && q.answerIndex === 3 ? 'selected' : ''}>Option 4</option>
+            </select>
+          </div>
+          <input id="qzRight" type="text" value="${esc(q ? q.rightMsg : 'You got it right! ❤️')}" placeholder="Message when right" class="w-full px-3 py-2 rounded-xl bg-paperbg border border-accent2/45" required />
+          <input id="qzWrong" type="text" value="${esc(q ? q.wrongMsg : 'Haha close one! Try remembering next time!')}" placeholder="Message when wrong" class="w-full px-3 py-2 rounded-xl bg-paperbg border border-accent2/45" required />
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl bg-primary text-white text-sm font-bold">Save Question ✨</button>
+        </form>
+      `);
+    }
+
+    function saveQuizQuestion(e, id) {
+      e.preventDefault();
+      const entry = {
+        question: document.getElementById('qzQ').value.trim(),
+        options: [
+          document.getElementById('qzO0').value.trim(),
+          document.getElementById('qzO1').value.trim(),
+          document.getElementById('qzO2').value.trim(),
+          document.getElementById('qzO3').value.trim()
+        ],
+        answerIndex: parseInt(document.getElementById('qzAns').value, 10),
+        rightMsg: document.getElementById('qzRight').value.trim(),
+        wrongMsg: document.getElementById('qzWrong').value.trim()
+      };
+      if (id) {
+        const idx = state.quiz.findIndex(x => x.id === id);
+        if (idx > -1) state.quiz[idx] = { ...state.quiz[idx], ...entry };
+      } else {
+        state.quiz.push({ id: 'qz' + Date.now(), ...entry });
+      }
+      saveState('core');
+      restartQuiz();
+      openQuizManagerSheet();
+      showToast('✨ Quiz updated!');
+    }
+
+    function deleteQuizQuestion(id) {
+      state.quiz = state.quiz.filter(x => x.id !== id);
+      saveState('core');
+      restartQuiz();
+      openQuizManagerSheet();
+      showToast('Question removed.');
+    }
+
+    // =========================================
+    // 9. "OPEN WHEN..." ENVELOPES
+    // =========================================
+    function renderEnvelopes() {
+      const grid = document.getElementById('envelopeGrid');
+      if (!state.envelopes.length) {
+        grid.innerHTML = '<div class="scrap-card p-5 text-center text-xs text-inksoft">No envelopes yet. Tap "+ Add Letter" to seal a note!</div>';
+        return;
+      }
+      grid.innerHTML = state.envelopes.map(env => `
+        <div onclick="openEnvelopeLetter('${env.id}')" class="scrap-card p-4 cursor-pointer active:scale-[0.98] transition relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-accent1 via-accent2 to-primary"></div>
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <div class="min-w-0">
+              <span class="px-2.5 py-0.5 rounded-full bg-paperalt text-accent1 text-[10px] font-bold">${esc(env.badge || 'Sealed Note')}</span>
+              <h3 class="font-serif text-base font-bold text-ink mt-1">${esc(env.title)}</h3>
+              <p class="text-[11px] text-inksoft font-semibold">Tap the wax seal to read</p>
+            </div>
+            <div class="wax-seal w-12 h-12 rounded-full flex items-center justify-center text-white text-lg shrink-0">
+              💌
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openEnvelopeLetter(id) {
+      const env = state.envelopes.find(e => e.id === id);
+      if (!env) return;
+      openSheet(env.title, `
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-primarysoft text-primary text-xs font-bold">${esc(env.badge || 'For You')}</span>
+          <div class="lined-paper p-4 rounded-2xl border border-accent2/45">
+            <p class="font-hand text-2xl text-ink whitespace-pre-line leading-relaxed">${esc(env.message)}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openEnvelopeSheet('${env.id}')" class="touch-btn flex-1 rounded-xl bg-paperalt text-accent1 text-xs font-bold">✏️ Edit Letter</button>
+            <button onclick="deleteEnvelope('${env.id}')" class="touch-btn px-4 rounded-xl bg-primarysoft text-primarydeep text-xs font-bold">🗑️ Delete</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openEnvelopeSheet(id) {
+      const env = id ? state.envelopes.find(e => e.id === id) : null;
+      openSheet(env ? 'Edit Envelope' : 'Seal a New Envelope', `
+        <form onsubmit="saveEnvelope(event, '${id || ''}')" class="space-y-3">
+          <input id="envTitle" type="text" value="${esc(env ? env.title : '')}" placeholder="e.g., Open when you miss me" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          <input id="envBadge" type="text" value="${esc(env ? env.badge : 'Sealed Note')}" placeholder="Tag (e.g., Warm Hug)" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          <textarea id="envMessage" rows="5" placeholder="Write your heartfelt note..." class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required>${esc(env ? env.message : '')}</textarea>
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl bg-primary text-white text-sm font-bold">${env ? 'Save Letter ✨' : 'Seal Envelope 💌'}</button>
+        </form>
+      `);
+    }
+
+    function saveEnvelope(e, id) {
+      e.preventDefault();
+      const entry = {
+        title: document.getElementById('envTitle').value.trim(),
+        badge: document.getElementById('envBadge').value.trim() || 'For You',
+        message: document.getElementById('envMessage').value.trim()
+      };
+      if (id) {
+        const idx = state.envelopes.findIndex(x => x.id === id);
+        if (idx > -1) state.envelopes[idx] = { ...state.envelopes[idx], ...entry };
+      } else {
+        state.envelopes.push({ id: 'env' + Date.now(), ...entry });
+      }
+      saveState('core');
+      renderEnvelopes();
+      closeSheet();
+      showToast('💌 Envelope sealed!');
+    }
+
+    function deleteEnvelope(id) {
+      state.envelopes = state.envelopes.filter(x => x.id !== id);
+      saveState('core');
+      renderEnvelopes();
+      closeSheet();
+      showToast('Envelope removed.');
+    }
+
+    // =========================================
+    // 10. REASONS I LOVE YOU JAR
+    // =========================================
+    let lastReasonIdx = -1;
+
+    function renderReasonsCount() {
+      document.getElementById('reasonCountLabel').textContent = state.reasons.length;
+    }
+
+    function pullRandomReason() {
+      if (!state.reasons.length) {
+        document.getElementById('reasonDisplayText').textContent = 'Add a few reasons to the jar first!';
+        return;
+      }
+      const jar = document.getElementById('loveJarBtn');
+      jar.classList.remove('jar-shake');
+      void jar.offsetWidth;
+      jar.classList.add('jar-shake');
+
+      let idx = Math.floor(Math.random() * state.reasons.length);
+      if (state.reasons.length > 1 && idx === lastReasonIdx) {
+        idx = (idx + 1) % state.reasons.length;
+      }
+      lastReasonIdx = idx;
+
+      document.getElementById('reasonDisplayText').textContent = '"' + state.reasons[idx] + '"';
+      const badge = document.getElementById('reasonNumberBadge');
+      badge.textContent = 'Reason #' + (idx + 1) + ' of ' + state.reasons.length;
+      badge.classList.remove('hidden');
+    }
+
+    function openAddReasonSheet() {
+      openSheet('Add a Reason to the Jar', `
+        <form onsubmit="addReason(event)" class="space-y-3">
+          <textarea id="newReasonInput" rows="3" placeholder="Write a specific reason you love them..." class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required></textarea>
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl bg-primary text-white text-sm font-bold">Tuck into Jar 💌</button>
+        </form>
+      `);
+    }
+
+    function addReason(e) {
+      e.preventDefault();
+      const val = document.getElementById('newReasonInput').value.trim();
+      if (!val) return;
+      state.reasons.push(val);
+      saveState('core');
+      renderReasonsCount();
+      closeSheet();
+      showToast('💌 Added to Love Jar!');
+    }
+
+    function openAllReasonsSheet() {
+      openSheet('Edit All Reasons (' + state.reasons.length + ')', `
+        <div class="space-y-2.5">
+          ${state.reasons.map((r, i) => `
+            <div class="flex items-center gap-2">
+              <input type="text" value="${esc(r)}" onchange="updateReasonAt(${i}, this.value)"
+                class="flex-1 px-3 py-2 rounded-xl bg-paperbg border border-accent2/40 text-sm" />
+              <button onclick="deleteReasonAt(${i})" class="w-9 h-9 rounded-xl bg-primarysoft text-primarydeep text-xs shrink-0">🗑️</button>
+            </div>
+          `).join('')}
+        </div>
+      `);
+    }
+
+    function updateReasonAt(idx, val) {
+      if (!val.trim()) return;
+      state.reasons[idx] = val.trim();
+      saveState('core');
+    }
+
+    function deleteReasonAt(idx) {
+      state.reasons.splice(idx, 1);
+      saveState('core');
+      renderReasonsCount();
+      openAllReasonsSheet();
+      showToast('Reason deleted.');
+    }
+
+    // =========================================
+    // 11. OUR SOUNDTRACK (WEB AUDIO MUSIC BOX)
+    // =========================================
+    let audioCtx = null;
+    let currentSongId = null;
+    let isPlaying = false;
+    let chimeTimer = null;
+    let chimeStep = 0;
+
+    function renderSoundtrack() {
+      const list = document.getElementById('soundtrackList');
+      if (!state.soundtrack.length) {
+        list.innerHTML = '<div class="scrap-card p-5 text-center text-xs text-inksoft">No tracks yet. Tap "+ Add Song" to build your soundtrack!</div>';
+        return;
+      }
+      list.innerHTML = state.soundtrack.map(song => {
+        const active = isPlaying && currentSongId === song.id;
+        return `
+          <div class="scrap-card p-3.5 flex items-start gap-3">
+            <button onclick="playSong('${song.id}')" class="touch-btn w-11 h-11 rounded-2xl ${active ? 'bg-primary text-white' : 'bg-paperalt text-accent1'} flex items-center justify-center font-bold shrink-0 active:scale-95 transition">
+              ${active ? '⏸' : '▶'}
+            </button>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif font-bold text-sm text-ink truncate">${esc(song.title)}</h4>
+              <div class="text-[11px] font-bold text-primary truncate">${esc(song.artist)}</div>
+              <p class="font-hand text-lg text-inksoft leading-snug mt-0.5">${esc(song.memory)}</p>
+            </div>
+            <div class="flex flex-col gap-1 shrink-0">
+              <button onclick="openSongSheet('${song.id}')" class="w-8 h-8 rounded-lg bg-paperbg text-accent1 text-xs">✏️</button>
+              <button onclick="deleteSong('${song.id}')" class="w-8 h-8 rounded-lg bg-primarysoft text-primarydeep text-xs">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function playChimeNote(freq) {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.11, audioCtx.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.7);
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    function playSong(id) {
+      if (currentSongId === id && isPlaying) {
+        stopAudio();
+        return;
+      }
+      const song = state.soundtrack.find(s => s.id === id);
+      if (!song) return;
+      stopAudio();
+      currentSongId = id;
+      isPlaying = true;
+      chimeStep = 0;
+
+      document.getElementById('nowPlayingTitle').textContent = song.title;
+      document.getElementById('nowPlayingArtist').textContent = song.artist;
+      document.getElementById('toggleMusicBtn').textContent = '⏸';
+      document.getElementById('vinylDisc').classList.add('vinyl-spin');
+
+      const notes = (song.notes && song.notes.length) ? song.notes : [523.25, 659.25, 783.99, 659.25];
+      playChimeNote(notes[0]);
+      chimeStep = 1;
+      chimeTimer = setInterval(() => {
+        playChimeNote(notes[chimeStep % notes.length]);
+        chimeStep++;
+      }, 520);
+      renderSoundtrack();
+    }
+
+    function stopAudio() {
+      isPlaying = false;
+      clearInterval(chimeTimer);
+      document.getElementById('toggleMusicBtn').textContent = '▶';
+      document.getElementById('vinylDisc').classList.remove('vinyl-spin');
+      renderSoundtrack();
+    }
+
+    function toggleAudioPlayback() {
+      if (isPlaying) {
+        stopAudio();
+      } else if (currentSongId) {
+        playSong(currentSongId);
+      } else if (state.soundtrack.length) {
+        playSong(state.soundtrack[0].id);
+      }
+    }
+
+    function openSongSheet(id) {
+      const s = id ? state.soundtrack.find(x => x.id === id) : null;
+      openSheet(s ? 'Edit Song' : 'Add to Our Soundtrack', `
+        <form onsubmit="saveSong(event, '${id || ''}')" class="space-y-3">
+          <input id="sgTitle" type="text" value="${esc(s ? s.title : '')}" placeholder="Song Title" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          <input id="sgArtist" type="text" value="${esc(s ? s.artist : '')}" placeholder="Artist / Mood" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          <textarea id="sgMemory" rows="3" placeholder="Why does this song remind you of them?" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required>${esc(s ? s.memory : '')}</textarea>
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl bg-primary text-white text-sm font-bold">${s ? 'Save Song ✨' : 'Add Track 🎵'}</button>
+        </form>
+      `);
+    }
+
+    function saveSong(e, id) {
+      e.preventDefault();
+      const entry = {
+        title: document.getElementById('sgTitle').value.trim(),
+        artist: document.getElementById('sgArtist').value.trim(),
+        memory: document.getElementById('sgMemory').value.trim()
+      };
+      if (id) {
+        const idx = state.soundtrack.findIndex(x => x.id === id);
+        if (idx > -1) state.soundtrack[idx] = { ...state.soundtrack[idx], ...entry };
+      } else {
+        state.soundtrack.push({ id: 'sg' + Date.now(), ...entry, notes: [523.25, 587.33, 659.25, 783.99, 659.25] });
+      }
+      saveState('core');
+      renderSoundtrack();
+      closeSheet();
+      showToast('🎵 Soundtrack updated!');
+    }
+
+    function deleteSong(id) {
+      if (currentSongId === id) stopAudio();
+      state.soundtrack = state.soundtrack.filter(x => x.id !== id);
+      saveState('core');
+      renderSoundtrack();
+      showToast('Song removed.');
+    }
+
+    // =========================================
+    // 12. PERSONALIZE & BACKUP SHEET
+    // =========================================
+    function openPersonalizeSheet() {
+      openSheet('Personalize Scrapbook ✨', `
+        <form onsubmit="savePersonalize(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-accent1 mb-1">App Title</label>
+            <input id="pAppTitle" type="text" value="${esc(state.appTitle)}" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-accent1 mb-1">Your Name</label>
+              <input id="pYourName" type="text" value="${esc(state.yourName)}" class="w-full px-3 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-accent1 mb-1">Partner's Name</label>
+              <input id="pPartnerName" type="text" value="${esc(state.partnerName)}" class="w-full px-3 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-accent1 mb-1">Anniversary Start Date &amp; Time</label>
+            <input id="pStartDT" type="datetime-local" value="${esc(state.startDateTime || '2026-01-02T10:00')}" class="w-full px-3.5 py-2.5 rounded-xl bg-paperbg border border-accent2/45" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-accent1 mb-1">Cover Polaroid Photo</label>
+            <input id="pCoverPhoto" type="file" accept="image/*" class="w-full text-xs" />
+          </div>
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl bg-primary text-white text-sm font-bold shadow-sm">Save Settings ✨</button>
+
+          <div class="pt-3 border-t border-dashed border-accent2/45 space-y-2">
+            <div class="text-xs font-bold text-ink">Backup &amp; Restore</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="exportBackup()" class="touch-btn rounded-xl bg-paperalt text-accent1 text-xs font-bold">⬇️ Export JSON</button>
+              <label class="touch-btn rounded-xl bg-paperalt text-accent1 text-xs font-bold flex items-center justify-center cursor-pointer">
+                <span>⬆️ Import JSON</span>
+                <input type="file" accept="application/json" onchange="importBackup(event)" class="hidden" />
+              </label>
+            </div>
+            <button type="button" id="resetAllBtn" onclick="confirmResetAll()" class="touch-btn w-full rounded-xl bg-primarysoft text-primarydeep text-xs font-bold">
+              🗑️ Reset to Default
+            </button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function savePersonalize(e) {
+      e.preventDefault();
+      state.appTitle = document.getElementById('pAppTitle').value.trim() || 'One Year of Us';
+      state.yourName = document.getElementById('pYourName').value.trim() || 'Adarsh';
+      state.partnerName = document.getElementById('pPartnerName').value.trim() || 'Rakhi';
+      state.startDateTime = document.getElementById('pStartDT').value || '2026-01-02T10:00';
+
+      const file = document.getElementById('pCoverPhoto').files[0];
+      if (file) {
+        state.coverPhoto = await compressImage(file, 820);
+        saveState('cover');
+      }
+
+      saveState('core');
+      renderHome();
+      closeSheet();
+      showToast('✨ Scrapbook personalized!');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'one-year-of-us-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('⬇️ Backup exported!');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = migrateState({ ...DEFAULT_STATE, ...parsed });
+          purgeExpiredMoments(false);
+          saveState('all');
+          initApp();
+          closeSheet();
+          showToast('⬆️ Backup restored!');
+        } catch (err) {
+          showToast('Invalid backup file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetAll() {
+      const btn = document.getElementById('resetAllBtn');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = '⚠️ Tap again to confirm full reset';
+        return;
+      }
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState('all');
+      initApp();
+      closeSheet();
+      showToast('Scrapbook reset to defaults.');
+    }
+
+    // =========================================
+    // 13. INITIALIZE APP
+    // =========================================
+    function initApp() {
+      purgeExpiredMoments(true);
+      renderHome();
+      renderDailyUpdates();
+      renderTimeline();
+      renderPolaroids();
+      renderMapPins();
+      renderCoupons();
+      restartQuiz();
+      renderEnvelopes();
+      renderReasonsCount();
+      renderSoundtrack();
+      switchTab(activeTab);
+    }
+
+    window.onload = async function () {
+      // 1. Restore previously saved photos & texts from local IndexedDB vault (or recover from earlier version)
+      let savedLocal = await loadLocalMirror();
+      let recoveredLegacy = false;
+
+      if (!savedLocal || scoreRecoveredState(savedLocal) <= 0) {
+        const legacy = await recoverPreviousScrapbookData();
+        if (legacy) {
+          savedLocal = legacy;
+          recoveredLegacy = true;
+        }
+      }
+
+      if (savedLocal) {
+        state = migrateState({ ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...savedLocal });
+        await saveLocalMirror();
+      }
+
+      initApp();
+      checkPasscodeLock();
+
+      if (recoveredLegacy) {
+        showToast('✨ Restored your previously added photos & texts!');
+      }
+
+      if (window.CloudSync) {
+        await window.CloudSync.init({
+          onStatusChange: updateCloudBadge,
+          onFirstLoadEmpty: () => {
+            window.CloudSync.pushAll(state);
+          },
+          onRemoteDoc: (sectionKey, data, isInitialLoad) => {
+            applyRemoteSection(sectionKey, data, isInitialLoad);
+          },
+          onRemoteDelete: (sectionKey) => {
+            if (sectionKey === 'moment_adarsh') {
+              if (state.dailyUpdates) state.dailyUpdates.adarsh = null;
+              saveLocalMirror();
+              renderDailyUpdates();
+            } else if (sectionKey === 'moment_rakhi') {
+              if (state.dailyUpdates) state.dailyUpdates.rakhi = null;
+              saveLocalMirror();
+              renderDailyUpdates();
+            }
+          }
+        });
+      }
+
+      setInterval(() => {
+        updateCounter();
+        tickDailyUpdates();
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
