@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#132247" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="One Year of Us" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>One Year of Us — 1st Anniversary Scrapbook</title>
 
   <!-- Tailwind CSS -->
@@ -371,6 +375,20 @@
       <!-- TAB 1: HOME                               -->
       <!-- ========================================= -->
       <section id="tab-home" class="tab-section space-y-4">
+        <!-- 1-Tap Native Install Banner (appears automatically on Android Chrome when hosted with PWA files) -->
+        <div id="pwaInstallBanner" class="hidden scrap-card p-3 flex items-center justify-between gap-2.5 bg-gradient-to-r from-primarysoft via-paper to-paperalt border-primary/35">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center text-lg shrink-0 shadow-sm">📲</div>
+            <div class="min-w-0">
+              <div class="font-serif font-bold text-sm text-ink leading-tight">Install One Year of Us</div>
+              <div class="text-[11px] font-semibold text-inksoft truncate">Open full-screen like a native phone app</div>
+            </div>
+          </div>
+          <button onclick="triggerPwaInstall()" class="touch-btn px-3.5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm shrink-0 active:scale-95 transition">
+            Install
+          </button>
+        </div>
+
         <!-- Daily Updates (Instagram-Style 6-Hour Moments) -->
         <div class="scrap-card p-4 pt-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -4021,7 +4039,54 @@
         updateCounter();
         tickDailyUpdates();
       }, 1000);
+
+      initPwaSupport();
     };
+
+    // =========================================
+    // 14. NATIVE PWA INSTALL & SERVICE WORKER
+    // =========================================
+    let deferredInstallPrompt = null;
+
+    function initPwaSupport() {
+      // Listen for Chrome's native install prompt
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const banner = document.getElementById('pwaInstallBanner');
+        if (banner) banner.classList.remove('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        const banner = document.getElementById('pwaInstallBanner');
+        if (banner) banner.classList.add('hidden');
+        showToast('📲 App installed on your home screen!');
+      });
+
+      // Register service worker when hosted over HTTPS (GitHub Pages / Netlify)
+      const isHostable = location.protocol === 'https:' || location.hostname === 'localhost';
+      if ('serviceWorker' in navigator && isHostable) {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service worker registration skipped:', err);
+        });
+      }
+    }
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) {
+        showToast('Open Chrome menu (⋮) → Install app');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      const banner = document.getElementById('pwaInstallBanner');
+      if (banner) banner.classList.add('hidden');
+      if (choice && choice.outcome === 'accepted') {
+        showToast('✨ Installing One Year of Us...');
+      }
+    }
   </script>
 </body>
 </html>
